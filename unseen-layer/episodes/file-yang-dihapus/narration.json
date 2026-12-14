@@ -1,159 +1,161 @@
 {
- "tts": {
-  "engine": "auto",
-  "model": "gemini-2.5-flash-preview-tts",
-  "voice": "Charon",
-  "style": "Kamu narator pria untuk video edukasi pendek berbahasa Indonesia, gaya bercerita seperti kreator sains yang asyik. Suara tenang tapi penuh rasa penasaran, intonasi hidup dengan naik-turun yang jelas. Kalimat pendek diucapkan tegas dan sedikit menggantung (misalnya 'Hilang? Belum tentu.'), beri penekanan pada kata kunci, dan buat momen 'Tapi...' terdengar seperti belokan cerita. Tempo sedang, tidak terburu-buru, sedikit sinematik. Jeda pendek di antara paragraf. Jangan membacakan instruksi ini."
- },
- "length_scale": 0.88,
- "lead_in": 0.2,
- "tail": 1.0,
- "segments": [
-  {
-   "id": "hook",
-   "pause_after": 0.3,
-   "chunks": [
-    {
-     "show": "Kamu hapus file, lalu kosongkan Recycle Bin.",
-     "say": "Kamu hapus fail, lalu kosongkan Rii-saikel bin."
-    },
-    {
-     "show": "Hilang? *Belum tentu.*",
-     "say": "Hilang? Belum tentu."
-    }
-   ]
+  "tts": {
+    "engine": "auto",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "Narator pria, kreator sains Indonesia yang asyik. Tenang tapi penasaran, intonasi hidup dan naik-turun jelas, kalimat pendek diucapkan tegas dan sedikit menggantung (misalnya 'Hilang? Belum tentu.'), beri penekanan pada kata kunci, dan momen 'Tapi...' terdengar seperti belokan cerita. Tempo sedang, sedikit sinematik, jeda pendek di antara paragraf.",
+    "tempo": 1.05,
+    "mode": "single-take"
   },
-  {
-   "id": "surface",
-   "pause_after": 0.25,
-   "chunks": [
+  "length_scale": 0.88,
+  "lead_in": 0.2,
+  "tail": 1.0,
+  "segments": [
     {
-     "show": "Di layar, memang sudah lenyap.",
-     "say": "Di layar, memang sudah lenyap."
+      "id": "hook",
+      "pause_after": 0.3,
+      "chunks": [
+        {
+          "show": "Kamu hapus file, lalu kosongkan Recycle Bin.",
+          "say": "Kamu hapus fail, lalu kosongkan Rii-saikel bin."
+        },
+        {
+          "show": "Hilang? *Belum tentu.*",
+          "say": "Hilang? Belum tentu."
+        }
+      ]
     },
     {
-     "show": "Tapi ayo turun *satu lapis*.",
-     "say": "Tapi ayo turun satu lapis."
+      "id": "surface",
+      "pause_after": 0.25,
+      "chunks": [
+        {
+          "show": "Di layar, memang sudah lenyap.",
+          "say": "Di layar, memang sudah lenyap."
+        },
+        {
+          "show": "Tapi ayo turun *satu lapis*.",
+          "say": "Tapi ayo turun satu lapis."
+        }
+      ]
+    },
+    {
+      "id": "index",
+      "pause_after": 0.2,
+      "chunks": [
+        {
+          "show": "Sistem cuma mencoret *namanya*",
+          "say": "Sistem cuma mencoret namanya"
+        },
+        {
+          "show": "dari daftar isi.",
+          "say": "dari daftar isi."
+        }
+      ]
+    },
+    {
+      "id": "remains",
+      "pause_after": 0.35,
+      "chunks": [
+        {
+          "show": "Isinya? *Masih utuh.*",
+          "say": "Isinya? Masih utuh."
+        },
+        {
+          "show": "Cuma ditandai *boleh dipakai*.",
+          "say": "Cuma ditandai boleh dipakai."
+        }
+      ]
+    },
+    {
+      "id": "hdd",
+      "pause_after": 0.35,
+      "chunks": [
+        {
+          "show": "Di hard disk, isinya bertahan",
+          "say": "Di hardisk, isinya bertahan"
+        },
+        {
+          "show": "sampai *tertimpa* data baru.",
+          "say": "sampai tertimpa data baru."
+        },
+        {
+          "show": "Makanya sering bisa diselamatkan.",
+          "say": "Makanya sering bisa diselamatkan."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "pause_after": 0.2,
+      "chunks": [
+        {
+          "show": "Tapi SSD *beda*.",
+          "say": "Tapi es es de, beda."
+        },
+        {
+          "show": "Lewat perintah *TRIM*,",
+          "say": "Lewat perintah trim,"
+        },
+        {
+          "show": "sistem membisiki SSD",
+          "say": "sistem membisiki es es de,"
+        },
+        {
+          "show": "blok mana yang tak terpakai.",
+          "say": "blok mana yang tak terpakai."
+        }
+      ]
+    },
+    {
+      "id": "gc",
+      "pause_after": 0.35,
+      "chunks": [
+        {
+          "show": "SSD lalu *membersihkannya* diam-diam,",
+          "say": "Es es de lalu membersihkannya diam-diam,"
+        },
+        {
+          "show": "jadi biasanya sulit dipulihkan.",
+          "say": "jadi biasanya sulit dipulihkan."
+        }
+      ]
+    },
+    {
+      "id": "secure",
+      "pause_after": 0.35,
+      "chunks": [
+        {
+          "show": "Kalau mau tuntas,",
+          "say": "Kalau mau tuntas,"
+        },
+        {
+          "show": "pakai *hapus aman* atau *enkripsi*.",
+          "say": "pakai hapus aman, atau enkripsi."
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "pause_after": 0.2,
+      "chunks": [
+        {
+          "show": "Jadi, menghapus bukan memusnahkan.",
+          "say": "Jadi, menghapus, bukan memusnahkan."
+        },
+        {
+          "show": "Cuma *mencoret nama*.",
+          "say": "Cuma mencoret nama."
+        },
+        {
+          "show": "Isinya baru hilang",
+          "say": "Isinya baru hilang"
+        },
+        {
+          "show": "saat *ditimpa*, atau *dibersihkan*.",
+          "say": "saat ditimpa, atau dibersihkan."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "index",
-   "pause_after": 0.2,
-   "chunks": [
-    {
-     "show": "Sistem cuma mencoret *namanya*",
-     "say": "Sistem cuma mencoret namanya"
-    },
-    {
-     "show": "dari daftar isi.",
-     "say": "dari daftar isi."
-    }
-   ]
-  },
-  {
-   "id": "remains",
-   "pause_after": 0.35,
-   "chunks": [
-    {
-     "show": "Isinya? *Masih utuh.*",
-     "say": "Isinya? Masih utuh."
-    },
-    {
-     "show": "Cuma ditandai *boleh dipakai*.",
-     "say": "Cuma ditandai boleh dipakai."
-    }
-   ]
-  },
-  {
-   "id": "hdd",
-   "pause_after": 0.35,
-   "chunks": [
-    {
-     "show": "Di hard disk, isinya bertahan",
-     "say": "Di hardisk, isinya bertahan"
-    },
-    {
-     "show": "sampai *tertimpa* data baru.",
-     "say": "sampai tertimpa data baru."
-    },
-    {
-     "show": "Makanya sering bisa diselamatkan.",
-     "say": "Makanya sering bisa diselamatkan."
-    }
-   ]
-  },
-  {
-   "id": "trim",
-   "pause_after": 0.2,
-   "chunks": [
-    {
-     "show": "Tapi SSD *beda*.",
-     "say": "Tapi es es de, beda."
-    },
-    {
-     "show": "Lewat perintah *TRIM*,",
-     "say": "Lewat perintah trim,"
-    },
-    {
-     "show": "sistem membisiki SSD",
-     "say": "sistem membisiki es es de,"
-    },
-    {
-     "show": "blok mana yang tak terpakai.",
-     "say": "blok mana yang tak terpakai."
-    }
-   ]
-  },
-  {
-   "id": "gc",
-   "pause_after": 0.35,
-   "chunks": [
-    {
-     "show": "SSD lalu *membersihkannya* diam-diam,",
-     "say": "Es es de lalu membersihkannya diam-diam,"
-    },
-    {
-     "show": "jadi biasanya sulit dipulihkan.",
-     "say": "jadi biasanya sulit dipulihkan."
-    }
-   ]
-  },
-  {
-   "id": "secure",
-   "pause_after": 0.35,
-   "chunks": [
-    {
-     "show": "Kalau mau tuntas,",
-     "say": "Kalau mau tuntas,"
-    },
-    {
-     "show": "pakai *hapus aman* atau *enkripsi*.",
-     "say": "pakai hapus aman, atau enkripsi."
-    }
-   ]
-  },
-  {
-   "id": "payoff",
-   "pause_after": 0.2,
-   "chunks": [
-    {
-     "show": "Jadi, menghapus bukan memusnahkan.",
-     "say": "Jadi, menghapus, bukan memusnahkan."
-    },
-    {
-     "show": "Cuma *mencoret nama*.",
-     "say": "Cuma mencoret nama."
-    },
-    {
-     "show": "Isinya baru hilang",
-     "say": "Isinya baru hilang"
-    },
-    {
-     "show": "saat *ditimpa*, atau *dibersihkan*.",
-     "say": "saat ditimpa, atau dibersihkan."
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -1,217 +1,246 @@
 {
- "duration": 44.774,
- "voice": "piper id_ID-news_tts-medium",
+ "duration": 43.037,
+ "tts": {
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "mode": "single-take",
+  "tempo": 1.05
+ },
  "length_scale": 0.88,
  "segments": [
   {
    "id": "hook",
    "start": 0.2,
-   "end": 3.319,
+   "end": 5.66,
    "chunks": [
     {
-     "show": "File yang kamu hapus,",
-     "say": "Fail yang kamu hapus,",
+     "show": "Kamu hapus file, lalu kosongkan Recycle Bin.",
+     "say": "Kamu hapus file, lalu kosongkan Recycle Bin.",
      "start": 0.2,
-     "end": 1.484
+     "end": 3.9
     },
     {
-     "show": "sebenarnya *belum tentu hilang.*",
-     "say": "sebenarnya belum tentu hilang.",
-     "start": 1.484,
-     "end": 3.319
+     "show": "Hilang? *Belum tentu.*",
+     "say": "Hilang? *Belum tentu.*",
+     "start": 3.9,
+     "end": 5.66
     }
    ],
-   "boundary_source": "estimate"
+   "boundary_source": [
+    "pause"
+   ]
   },
   {
    "id": "surface",
-   "start": 3.639,
-   "end": 6.985,
+   "start": 5.96,
+   "end": 9.56,
    "chunks": [
     {
-     "show": "Recycle Bin sudah kosong,",
-     "say": "Risaikel bin sudah kosong,",
-     "start": 3.639,
-     "end": 6.209
+     "show": "Di layar, memang sudah lenyap.",
+     "say": "Di layar, memang sudah lenyap.",
+     "start": 5.96,
+     "end": 8.18
     },
     {
-     "show": "file-nya lenyap dari layar.",
-     "say": "failnya lenyap dari layar.",
-     "start": 6.209,
-     "end": 6.985
+     "show": "Tapi ayo turun *satu lapis*.",
+     "say": "Tapi ayo turun *satu lapis*.",
+     "start": 8.18,
+     "end": 9.56
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "pause"
+   ]
   },
   {
    "id": "index",
-   "start": 7.205,
-   "end": 10.447,
+   "start": 9.81,
+   "end": 12.27,
    "chunks": [
     {
-     "show": "Tapi sistem cuma menghapus *alamatnya*",
-     "say": "Tapi sistem cuma menghapus alamatnya",
-     "start": 7.205,
-     "end": 9.449
+     "show": "Sistem cuma mencoret *namanya*",
+     "say": "Sistem cuma mencoret *namanya*",
+     "start": 9.81,
+     "end": 11.414
     },
     {
      "show": "dari daftar isi.",
      "say": "dari daftar isi.",
-     "start": 9.449,
-     "end": 10.447
+     "start": 11.414,
+     "end": 12.27
     }
    ],
-   "boundary_source": "estimate"
+   "boundary_source": [
+    "estimate"
+   ]
   },
   {
    "id": "remains",
-   "start": 10.647,
-   "end": 13.904,
+   "start": 12.47,
+   "end": 15.85,
    "chunks": [
     {
-     "show": "*Isinya masih ada,*",
-     "say": "Isinya masih ada,",
-     "start": 10.647,
-     "end": 11.977
+     "show": "Isinya? *Masih utuh.*",
+     "say": "Isinya? *Masih utuh.*",
+     "start": 12.47,
+     "end": 14.1
     },
     {
-     "show": "tempatnya saja ditandai kosong.",
-     "say": "tempatnya saja ditandai kosong.",
-     "start": 11.977,
-     "end": 13.904
+     "show": "Cuma ditandai *boleh dipakai*.",
+     "say": "Cuma ditandai *boleh dipakai*.",
+     "start": 14.1,
+     "end": 15.85
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "pause"
+   ]
   },
   {
    "id": "hdd",
-   "start": 14.224,
-   "end": 19.75,
+   "start": 16.2,
+   "end": 21.28,
    "chunks": [
     {
-     "show": "Di hard disk, data itu bertahan",
-     "say": "Di hardisk, data itu bertahan",
-     "start": 14.224,
-     "end": 16.066
+     "show": "Di hard disk, isinya bertahan",
+     "say": "Di hard disk, isinya bertahan",
+     "start": 16.2,
+     "end": 17.837
     },
     {
      "show": "sampai *tertimpa* data baru.",
-     "say": "sampai tertimpa data baru.",
-     "start": 16.066,
-     "end": 17.564
+     "say": "sampai *tertimpa* data baru.",
+     "start": 17.837,
+     "end": 19.36
     },
     {
-     "show": "Makanya sering bisa dipulihkan.",
-     "say": "Makanya, sering bisa dipulihkan.",
-     "start": 17.564,
-     "end": 19.75
+     "show": "Makanya sering bisa diselamatkan.",
+     "say": "Makanya sering bisa diselamatkan.",
+     "start": 19.36,
+     "end": 21.28
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "estimate",
+    "pause"
+   ]
   },
   {
    "id": "trim",
-   "start": 20.07,
-   "end": 27.008,
+   "start": 21.63,
+   "end": 27.11,
    "chunks": [
     {
-     "show": "Di SSD, lain cerita.",
-     "say": "Di es es de, lain cerita.",
-     "start": 20.07,
-     "end": 22.11
+     "show": "Tapi SSD *beda*.",
+     "say": "Tapi SSD *beda*.",
+     "start": 21.63,
+     "end": 23.09
     },
     {
      "show": "Lewat perintah *TRIM*,",
-     "say": "Lewat perintah trim,",
-     "start": 22.11,
-     "end": 23.0
+     "say": "Lewat perintah *TRIM*,",
+     "start": 23.09,
+     "end": 24.41
     },
     {
-     "show": "sistem memberi tahu SSD",
-     "say": "sistem memberi tahu es es de,",
-     "start": 23.0,
-     "end": 25.103
+     "show": "sistem membisiki SSD",
+     "say": "sistem membisiki SSD",
+     "start": 24.41,
+     "end": 25.326
     },
     {
      "show": "blok mana yang tak terpakai.",
      "say": "blok mana yang tak terpakai.",
-     "start": 25.103,
-     "end": 27.008
+     "start": 25.326,
+     "end": 27.11
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "pause",
+    "pause",
+    "estimate"
+   ]
   },
   {
    "id": "gc",
-   "start": 27.208,
-   "end": 31.624,
+   "start": 27.31,
+   "end": 31.21,
    "chunks": [
     {
-     "show": "SSD lalu *membersihkannya*,",
-     "say": "Es es de lalu membersihkannya,",
-     "start": 27.208,
-     "end": 29.074
+     "show": "SSD lalu *membersihkannya* diam-diam,",
+     "say": "SSD lalu *membersihkannya* diam-diam,",
+     "start": 27.31,
+     "end": 29.16
     },
     {
-     "show": "jadi pemulihan biasanya jauh lebih sulit.",
-     "say": "jadi pemulihan biasanya jauh lebih sulit.",
-     "start": 29.074,
-     "end": 31.624
+     "show": "jadi biasanya sulit dipulihkan.",
+     "say": "jadi biasanya sulit dipulihkan.",
+     "start": 29.16,
+     "end": 31.21
     }
    ],
-   "boundary_source": "estimate"
+   "boundary_source": [
+    "pause"
+   ]
   },
   {
    "id": "secure",
-   "start": 31.944,
-   "end": 35.901,
+   "start": 31.56,
+   "end": 34.44,
    "chunks": [
     {
-     "show": "Untuk benar-benar aman,",
-     "say": "Untuk benar-benar aman,",
-     "start": 31.944,
-     "end": 33.364
+     "show": "Kalau mau tuntas,",
+     "say": "Kalau mau tuntas,",
+     "start": 31.56,
+     "end": 32.53
     },
     {
-     "show": "pakai fitur *hapus aman* atau *enkripsi*.",
-     "say": "pakai fitur hapus aman, atau enkripsi.",
-     "start": 33.364,
-     "end": 35.901
+     "show": "pakai *hapus aman* atau *enkripsi*.",
+     "say": "pakai *hapus aman* atau *enkripsi*.",
+     "start": 32.53,
+     "end": 34.44
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "pause"
+   ]
   },
   {
    "id": "payoff",
-   "start": 36.221,
-   "end": 43.174,
+   "start": 34.79,
+   "end": 41.837,
    "chunks": [
     {
-     "show": "Jadi, menghapus file",
-     "say": "Jadi, menghapus fail,",
-     "start": 36.221,
-     "end": 37.667
+     "show": "Jadi, menghapus bukan memusnahkan.",
+     "say": "Jadi, menghapus bukan memusnahkan.",
+     "start": 34.79,
+     "end": 37.2
     },
     {
-     "show": "awalnya cuma menghapus *alamat*.",
-     "say": "awalnya cuma menghapus alamat.",
-     "start": 37.667,
-     "end": 39.571
+     "show": "Cuma *mencoret nama*.",
+     "say": "Cuma *mencoret nama*.",
+     "start": 37.2,
+     "end": 38.6
     },
     {
      "show": "Isinya baru hilang",
-     "say": "Isinya baru hilang,",
-     "start": 39.571,
-     "end": 40.831
+     "say": "Isinya baru hilang",
+     "start": 38.6,
+     "end": 39.84
     },
     {
-     "show": "saat *ditimpa* atau *dibersihkan*.",
-     "say": "saat ditimpa, atau dibersihkan.",
-     "start": 40.831,
-     "end": 43.174
+     "show": "saat *ditimpa*, atau *dibersihkan*.",
+     "say": "saat *ditimpa*, atau *dibersihkan*.",
+     "start": 39.84,
+     "end": 41.837
     }
    ],
-   "boundary_source": "audio-pauses"
+   "boundary_source": [
+    "pause",
+    "pause",
+    "pause"
+   ]
   }
  ]
 }

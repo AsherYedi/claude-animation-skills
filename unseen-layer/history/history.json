@@ -1,28 +1,30 @@
 {
- "schema": "see PIPELINE.md section 6 and owner Section 17",
- "entries": [
-  {
-   "date": "2026-12-15",
-   "topic": "Ke mana sebenarnya file yang sudah dihapus?",
-   "category": "Teknologi dan sistem komputer",
-   "title": "Ke mana file yang dihapus?",
-   "hook": "File yang kamu hapus, sebenarnya belum tentu hilang.",
-   "mechanism": "filesystem reference removal vs data overwrite; HDD persistence; SSD TRIM + garbage collection; secure erase/encryption",
-   "script_file": "productions/2026-12-15-ke-mana-file-yang-dihapus/script.txt",
-   "sources_file": "productions/2026-12-15-ke-mana-file-yang-dihapus/sources.json",
-   "animation_style": "retro low-poly isometric, layer-dive (surface -> file table -> storage blocks), exploded/cutaway",
-   "duration_s": 44.774,
-   "output": "productions/2026-12-15-ke-mana-file-yang-dihapus",
-   "qa_status": "passed (automated) + manual review",
-   "caption": "File yang dihapus ternyata belum tentu benar-benar hilang.",
-   "hashtags": [
-    "#UnseenLayer",
-    "#Teknologi",
-    "#Edukasi"
-   ],
-   "buffer_post_id": null,
-   "scheduled_time": null,
-   "publishing_status": "not published (TEST mode)"
-  }
- ]
+  "schema": "see PIPELINE.md section 6 and owner Section 17",
+  "entries": [
+    {
+      "date": "2026-12-15",
+      "topic": "Ke mana sebenarnya file yang sudah dihapus?",
+      "category": "Teknologi dan sistem komputer",
+      "title": "Ke mana file yang dihapus?",
+      "hook": "Kamu hapus file, lalu kosongkan Recycle Bin. Hilang? Belum tentu.",
+      "mechanism": "filesystem reference removal vs data overwrite; HDD persistence; SSD TRIM + garbage collection; secure erase/encryption",
+      "script_file": "productions/2026-12-15-ke-mana-file-yang-dihapus/script.txt",
+      "sources_file": "productions/2026-12-15-ke-mana-file-yang-dihapus/sources.json",
+      "animation_style": "retro low-poly isometric, layer-dive (surface -> file table -> storage blocks), exploded/cutaway",
+      "duration_s": 43.037,
+      "output": "productions/2026-12-15-ke-mana-file-yang-dihapus",
+      "qa_status": "passed (v2, Gemini male voice)",
+      "caption": "File yang dihapus ternyata belum tentu benar-benar hilang.",
+      "hashtags": [
+        "#UnseenLayer",
+        "#Teknologi",
+        "#Edukasi"
+      ],
+      "buffer_post_id": "6b203d239db49fb932ea359e",
+      "scheduled_time": null,
+      "publishing_status": "sent to Buffer with shareNow; Buffer status 'sending' at creation",
+      "script": "Kamu hapus file, lalu kosongkan Recycle Bin. Hilang? Belum tentu. Di layar, memang sudah lenyap. Tapi ayo turun satu lapis. Sistem cuma mencoret namanya dari daftar isi. Isinya? Masih utuh. Cuma ditandai boleh dipakai. Di hard disk, isinya bertahan sampai tertimpa data baru. Makanya sering bisa diselamatkan. Tapi SSD beda. Lewat perintah TRIM, sistem membisiki SSD blok mana yang tak terpakai. SSD lalu membersihkannya diam-diam, jadi biasanya sulit dipulihkan. Kalau mau tuntas, pakai hapus aman atau enkripsi. Jadi, menghapus bukan memusnahkan. Cuma mencoret nama. Isinya baru hilang saat ditimpa, atau dibersihkan.",
+      "scheduled_publication_time": "shared now 2026-12-15 02:01 WIB (owner instruction)"
+    }
+  ]
 }

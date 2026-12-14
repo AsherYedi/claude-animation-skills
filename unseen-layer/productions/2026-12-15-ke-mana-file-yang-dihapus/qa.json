@@ -28,7 +28,7 @@
   },
   "duration_30_45s": {
    "pass": true,
-   "detail": "44.77s"
+   "detail": "43.03s"
   },
   "decodes_cleanly": {
    "pass": true,
@@ -48,7 +48,7 @@
   },
   "loudness_about_-14_LUFS": {
    "pass": true,
-   "detail": "-14.7 LUFS"
+   "detail": "-15.7 LUFS"
   },
   "no_unintended_silence": {
    "pass": true,
@@ -60,34 +60,34 @@
   },
   "subtitles_continuous": {
    "pass": true,
-   "detail": "max gap 0.32 s"
+   "detail": "max gap 0.35 s"
   },
   "subtitle_line_length": {
    "pass": true,
-   "detail": "longest 41 chars"
+   "detail": "longest 44 chars"
   },
   "asr_matches_script": {
    "pass": true,
-   "detail": "word match 0.91"
+   "detail": "word match 0.87"
   },
-  "asr_transcript": "File yang kamu hapus sebenarnya belum tentu hilang. Risikel bin sudah kosong, file-nya lenyap dari layar. Tapi sistem cuma menghapus alamatnya dari daftar isi. Isinya masih ada, tempatnya saja ditandai kosong. di hard disk data itu bertahan sampai tertimpa data baru, makanya sering bisa dipulihkan. Di SSD lain cerita lewat Printa Trim sistem memberitahu SSD block mana yang tak terpakai. SS terlalu membersikannya jadi pemulihan biasanya jauh lebih sulit. Untuk benar-benar aman pakai fitur hapus aman atau enkripsi. Jadi menghapus file awalnya cuma menghapus alamat. Isinya baru hilang saat ditimpa atau dibersikan.",
+  "asr_transcript": "Kamu hapus file, lalu kosongkan recycle bin. Hilang? Belum tentu. Diliayar memang sudah lenyat, tapi ayo turun satu lapis. Sistem cuma mencorot namanya dari daftar isi. Isinya masih utuh, cuma ditandai boleh dipakai. di hard disk isinya bertahan sampai tertimpadata baru. Makanya sering bisa diselamatkan. Tapi SSD beda. Lewat perintah trim, sistem membisik SSD block mana yang tak terpakai. SSD lalu membersikannya diam-diam, jadi biasanya sulit dipulihkan. Kalau mau tundas, pakai hapus aman atau inkripsi. Jadi menghapus bukan mengusahkan, cuma mencorit nama. Isinya baru hilang saat ditimpa atau dibersihkan.",
   "contact_sheet_times": [
    0.4,
-   3.33,
-   6.26,
-   9.19,
-   12.12,
-   15.06,
-   17.99,
-   20.92,
-   23.85,
-   26.78,
-   29.71,
-   32.64,
-   35.57,
-   38.5,
-   41.44,
-   44.37
+   3.22,
+   6.03,
+   8.85,
+   11.66,
+   14.48,
+   17.29,
+   20.11,
+   22.92,
+   25.74,
+   28.56,
+   31.37,
+   34.19,
+   37.0,
+   39.82,
+   42.63
   ]
  }
 }

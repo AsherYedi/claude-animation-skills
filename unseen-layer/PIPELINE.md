@@ -104,6 +104,20 @@ videos. If Gemini fails (no key, quota), tts.py falls back to Piper and records 
 timing.json: treat that as a QA failure for publishing (TEST/REVIEW may still produce for preview) and
 report it as a blocker. Gemini reads `show` text directly, so respellings in `say` are Piper-only.
 
+Gemini TTS notes (learned 2026-12-15):
+- Model: `gemini-3.8-flash-tts` (stable). It answers a WAV container; older models answer raw PCM.
+  tts.py handles both. Re-check the model list if a request 404s (preview models get retired).
+- Prompt layout matters: a plain style preamble gets READ ALOUD by 3.8. tts.py sends
+  `### DIRECTOR'S NOTES` + style + `#### TRANSCRIPT` + text, which keeps directions out of the take.
+- Use `mode: single-take` (default). Per-segment requests on short texts made the model improvise
+  lines, read the directions and repeat sentences, and they hit the free-tier per-minute quota (429).
+- The single take is cut into segments by ASR (Whisper transcribes each stretch between pauses; a cut
+  goes where the spoken text so far matches the script so far). It prints the letter error per cut:
+  all within a few letters is good. `tts.tempo` (1.05) speeds the take with ffmpeg atempo to hold 30-45 s.
+- Set `UL_RAW_OUT=/path/take.wav` to keep the raw take and `UL_TAKE_IN=/path/take.wav` to re-split it
+  without another API call (saves quota).
+- Buffer media upload host `uploads.buffer.com` is allowed in the Default environment (added 2026-12-15).
+
 ## Known limitations (as of 2026-12-15)
 
 - Gemini TTS free-tier quota for TTS models is not confirmed; one request per video is used to stay

@@ -87,6 +87,11 @@ def piper_engine(spec):
     return segs, sr, {"engine": "piper", "voice": "id_ID-news_tts-medium"}
 
 
+def prompt(style, text):
+    # Newer TTS models read a plain style preamble aloud; this layout keeps directions out of the take.
+    return "### DIRECTOR'S NOTES\n" + style + "\n\n#### TRANSCRIPT\n" + text
+
+
 def gemini_request(model, voice, prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
@@ -100,9 +105,14 @@ def gemini_request(model, voice, prompt):
             with urllib.request.urlopen(req, timeout=180) as r:
                 res = json.load(r)
             part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
-            rate = int(part.get("mimeType", "rate=24000").split("rate=")[-1].split(";")[0] or 24000)
-            pcm = np.frombuffer(base64.b64decode(part["data"]), dtype="<i2").astype(np.float32) / 32768
-            return pcm, rate
+            raw, mime = base64.b64decode(part["data"]), part.get("mimeType", "")
+            if raw[:4] == b"RIFF" or "wav" in mime:          # newer models answer a WAV container
+                import io, soundfile as sf
+                a, rate = sf.read(io.BytesIO(raw), dtype="float32")
+                return (a.mean(axis=1) if a.ndim > 1 else a), rate
+            # older models answer raw 16-bit PCM, e.g. "audio/L16;codec=pcm;rate=24000"
+            rate = int(mime.split("rate=")[-1].split(";")[0]) if "rate=" in mime else 24000
+            return np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768, rate
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:400]
             if e.code in (429, 500, 503) and attempt < 3:
@@ -113,27 +123,81 @@ def gemini_request(model, voice, prompt):
     raise SystemExit("Gemini TTS failed after retries")
 
 
+def per_segment(model, voice, style, paras):
+    segs = []
+    for i, p in enumerate(paras):
+        a, sr = gemini_request(model, voice, prompt(style, p)); segs.append(trim(a, sr))
+        print(f"  segment {i + 1}/{len(paras)}: {len(a) / sr:.2f} s")
+        time.sleep(2)
+    return segs, sr, {"engine": "gemini", "model": model, "voice": voice, "mode": "per-segment"}
+
+
 def gemini_engine(spec):
     t = spec.get("tts", {})
     model = t.get("model", "gemini-2.5-flash-preview-tts"); voice = t.get("voice", "Charon")
     style = t.get("style", DEFAULT_STYLE)
     paras = [" ".join(c["show"].replace("*", "") for c in s["chunks"]) for s in spec["segments"]]
-    audio, sr = gemini_request(model, voice, style + "\n\n" + "\n\n".join(paras))
-    audio = trim(audio, sr); dur = len(audio) / sr
-    # split the single take into segments at the longest pauses closest to the expected places
-    lens = [len(p) for p in paras]; fr = np.cumsum(lens)[:-1] / sum(lens)
-    g = gaps(audio, sr)
-    cuts, src = snap(fr, dur, g, tol=2.5, min_gap=0.12)
-    if src.count("estimate") > 0:
-        print(f"warning: {src.count('estimate')} segment boundaries had no clear pause; falling back to per-segment requests")
-        segs = []
-        for p in paras:
-            a, sr = gemini_request(model, voice, style + "\n\n" + p); segs.append(trim(a, sr)); time.sleep(2)
-        return segs, sr, {"engine": "gemini", "model": model, "voice": voice, "mode": "per-segment"}
-    edges = [0.0] + [c[0] for c in cuts]
-    starts = [0.0] + [c[2] for c in cuts]; ends = [c[1] for c in cuts] + [dur]
-    segs = [trim(audio[int(s * sr):int(e * sr)], sr) for s, e in zip(starts, ends)]
-    return segs, sr, {"engine": "gemini", "model": model, "voice": voice, "mode": "single-take"}
+    if t.get("mode", "single-take") == "per-segment":
+        return per_segment(model, voice, style, paras)
+    # Single take: one request keeps the delivery natural and stable (short per-segment requests
+    # made the model improvise or read the directions). Keep the raw take for re-splitting.
+    if os.environ.get("UL_TAKE_IN"):                     # reuse a saved take (saves API quota)
+        import soundfile as sf; audio, sr = sf.read(os.environ["UL_TAKE_IN"], dtype="float32")
+    else:
+        audio, sr = gemini_request(model, voice, prompt(style, "\n\n".join(paras)))
+        if os.environ.get("UL_RAW_OUT"):
+            import soundfile as sf; sf.write(os.environ["UL_RAW_OUT"], audio, sr)
+    audio = trim(audio, sr)
+    tempo = float(t.get("tempo", 1.0))
+    if abs(tempo - 1.0) > 1e-3:
+        audio = atempo(audio, sr, tempo)
+    return split_take(audio, sr, paras) + ({"engine": "gemini", "model": model, "voice": voice,
+                                            "mode": "single-take", "tempo": tempo},)
+
+
+def atempo(x, sr, f):
+    """Speed up/down without changing pitch (ffmpeg atempo)."""
+    import soundfile as sf, subprocess, tempfile
+    a, b = tempfile.mktemp(suffix=".wav"), tempfile.mktemp(suffix=".wav")
+    sf.write(a, x, sr)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-filter:a", f"atempo={f}", b], check=True)
+    y, _ = sf.read(b, dtype="float32"); os.remove(a); os.remove(b); return y
+
+
+def letters(s):
+    return sum(ch.isalnum() for ch in s)
+
+
+def split_take(audio, sr, paras):
+    """Cut a single take into the script's segments. The model adds dramatic pauses inside
+    sentences ("Tapi... ayo"), so timing alone misplaces cuts. Instead every stretch between
+    pauses is transcribed (Whisper) and a cut is placed at the pause where the spoken text
+    so far best matches the script text so far."""
+    import sherpa_onnx
+    M = os.path.join(MODELS, "sherpa-onnx-whisper-small")
+    rec = sherpa_onnx.OfflineRecognizer.from_whisper(
+        encoder=f"{M}/small-encoder.int8.onnx", decoder=f"{M}/small-decoder.int8.onnx",
+        tokens=f"{M}/small-tokens.txt", language="id", task="transcribe", num_threads=4)
+    dur = len(audio) / sr
+    g = [(a, b) for a, b in gaps(audio, sr, min_len=0.1) if a > 0.25 and b < dur - 0.2]
+    x16 = np.interp(np.arange(0, len(audio), sr / 16000), np.arange(len(audio)), audio).astype(np.float32)
+    bounds = [0.0] + [(a + b) / 2 for a, b in g] + [dur]
+    counts = []
+    for s0, s1 in zip(bounds[:-1], bounds[1:]):
+        st = rec.create_stream(); st.accept_waveform(16000, x16[int(s0 * 16000):int(s1 * 16000)])
+        rec.decode_stream(st); counts.append(letters(st.result.text))
+    cum = np.cumsum(counts)[:-1] * (sum(letters(p) for p in paras) / max(1, sum(counts)))
+    target = np.cumsum([letters(p) for p in paras])[:-1]
+    picks, k0 = [], 0
+    for j, tg in enumerate(target):
+        left = len(target) - j - 1                       # keep room for the remaining cuts
+        cand = range(k0, len(g) - left)
+        k = min(cand, key=lambda k: abs(cum[k] - tg))
+        picks.append(k); k0 = k + 1
+    print("  cuts at", [round((g[k][0] + g[k][1]) / 2, 2) for k in picks],
+          "error (letters)", [int(cum[k] - tg) for k, tg in zip(picks, target)])
+    starts = [0.0] + [g[k][1] for k in picks]; ends = [g[k][0] for k in picks] + [dur]
+    return [trim(audio[int(a * sr):int(b * sr)], sr) for a, b in zip(starts, ends)], sr
 
 
 def main(ep, out, engine=None, voice=None):
