@@ -280,6 +280,5 @@ export async function build(x) {
     Object.assign(tags.step2.style, { left: '540px', top: '1250px', opacity: s2 });
     tags.step2.className = 'lbl hot';
 
-    signature(t, E('payoff') + 0.2, 'membuat yang tak terlihat, terlihat');
   };
 }

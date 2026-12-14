@@ -1,17 +1,58 @@
 [
- {"at": "chunk:hook.0.end-0.1", "type": "toss"},
- {"at": "chunk:hook.0.end+0.6", "type": "click"},
- {"at": "chunk:surface.0.start+0.5", "type": "thud"},
- {"at": "seg:index.start-0.3", "type": "whoosh"},
- {"at": "chunk:index.0.end-0.4", "type": "scratch"},
- {"at": "chunk:hdd.1.start+0.2", "type": "tick"},
- {"at": "chunk:hdd.1.start+0.8", "type": "tick"},
- {"at": "chunk:hdd.2.start+0.1", "type": "rise"},
- {"at": "seg:trim.start+0.1", "type": "whoosh"},
- {"at": "chunk:trim.1.start+0.1", "type": "ping"},
- {"at": "chunk:trim.2.end-0.2", "type": "click"},
- {"at": "chunk:gc.0.start+0.1", "type": "sweep"},
- {"at": "chunk:secure.1.start+0.55", "type": "lock"},
- {"at": "seg:payoff.start+0.3", "type": "whoosh"},
- {"at": "seg:payoff.end+0.25", "type": "sig"}
+ {
+  "at": "chunk:hook.0.end-0.1",
+  "type": "toss"
+ },
+ {
+  "at": "chunk:hook.0.end+0.6",
+  "type": "click"
+ },
+ {
+  "at": "chunk:surface.0.start+0.5",
+  "type": "thud"
+ },
+ {
+  "at": "seg:index.start-0.3",
+  "type": "whoosh"
+ },
+ {
+  "at": "chunk:index.0.end-0.4",
+  "type": "scratch"
+ },
+ {
+  "at": "chunk:hdd.1.start+0.2",
+  "type": "tick"
+ },
+ {
+  "at": "chunk:hdd.1.start+0.8",
+  "type": "tick"
+ },
+ {
+  "at": "chunk:hdd.2.start+0.1",
+  "type": "rise"
+ },
+ {
+  "at": "seg:trim.start+0.1",
+  "type": "whoosh"
+ },
+ {
+  "at": "chunk:trim.1.start+0.1",
+  "type": "ping"
+ },
+ {
+  "at": "chunk:trim.2.end-0.2",
+  "type": "click"
+ },
+ {
+  "at": "chunk:gc.0.start+0.1",
+  "type": "sweep"
+ },
+ {
+  "at": "chunk:secure.1.start+0.55",
+  "type": "lock"
+ },
+ {
+  "at": "seg:payoff.start+0.3",
+  "type": "whoosh"
+ }
 ]

@@ -1,7 +1,12 @@
 {
+ "tts": {
+  "engine": "auto",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon"
+ },
  "length_scale": 0.88,
  "lead_in": 0.2,
- "tail": 1.4,
+ "tail": 1.2,
  "segments": [
   {
    "id": "hook",

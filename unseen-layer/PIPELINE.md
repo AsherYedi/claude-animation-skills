@@ -32,15 +32,15 @@ pick another topic. Never invent URLs: only cite pages that a search actually re
   for every timing so animation follows the real narration. Reuse `engine/lib/prims.js`
   (fileCard, bin, blockGrid, padlock, pulse, trace, arm...) and add new reusable prims there.
   Copy `episodes/file-yang-dihapus/scene.js` as the reference for structure (camera keyframes,
-  labels, layer meter, payoff, signature).
+  labels, layer meter, payoff). Do not call `signature()`.
 - `cues.json`: sound effects at `seg:<id>.start|end±s` or `chunk:<id>.<i>.start|end±s`
-  (types: click tick toss thud whoosh scratch rise ping sweep lock sig).
+  (types: click tick toss thud whoosh scratch rise ping sweep lock).
 
 ## 3. Produce → `productions/<YYYY-MM-DD>-<slug>/`
 
 ```bash
 P=productions/<date>-<slug>; E=episodes/<slug>
-python3 tools/tts.py $E $P                                   # narration.wav + timing.json (audio-derived)
+python3 tools/tts.py $E $P                                   # engine auto: Gemini TTS, Piper fallback
 python3 tools/transcribe.py $P/narration.wav $P/timing.json   # pronunciation check before rendering
 node engine/render.mjs <slug> $P stills 1,5,10,15,20,25,30,35,40 /tmp/stills   # look at them
 node engine/render.mjs <slug> $P video $P/video_silent.mp4 30   # ~1-3 min on 4 CPUs
@@ -55,7 +55,8 @@ Delete `video_silent.mp4` and `narration.wav` only after QA (keep `timing.json`)
 Brand rules the engine already enforces: palette #101010 / #F5E9D4 / #E87824 / #777777,
 Inter Tight + Inter + JetBrains Mono, layer meter top-left (LAPISAN 0n · name), subtitles centred
 at y≈1300–1500 (clear of TikTok's bottom caption zone and right-hand buttons), title question in the
-hook, short "UNSEEN LAYER" signature at the end. Keep labels out of the top 180 px.
+hook. NO closing signature/outro card (owner decision 2026-12-15): end on the payoff visual.
+Keep labels out of the top 180 px.
 
 ## 4. Artifacts (per production)
 
@@ -82,12 +83,18 @@ Append an entry to `history/history.json` (fields listed in the owner's Section 
 `productions/<dir>` and `history/history.json` and push to `claude/relaxed-darwin-ltpq5d`
 (fetch + merge if it moved; never force-push). Never commit credentials or `~/.cache` models.
 
+## Voice (owner decision 2026-12-15)
+
+The owner rejected the Piper voice: female and too monotone. Required: a MALE narrator with lively
+intonation (naik-turun), calm but curious. Engine `auto` in tools/tts.py uses Gemini TTS
+(generativelanguage.googleapis.com, key injected by the environment's network secret, header
+x-goog-api-key) with the voice named in narration.json `tts.voice`; keep that voice the same across
+videos. If Gemini fails (no key, quota), tts.py falls back to Piper and records `fallback_reason` in
+timing.json: treat that as a QA failure for publishing (TEST/REVIEW may still produce for preview) and
+report it as a blocker. Gemini reads `show` text directly, so respellings in `say` are Piper-only.
+
 ## Known limitations (as of 2026-12-15)
 
-- Voice: Piper `id_ID-news_tts-medium` (offline, free). Intelligible and correctly pronounced per
-  Whisper checks, but it is a newsreader-style neural voice, less expressive than commercial TTS.
-  The voice model's dataset licence ("news_tts") could not be verified from this environment
-  (huggingface.co is blocked); the owner should confirm it before commercial use.
-- Better voices need either an allowed host + API key (e.g. Google Cloud TTS / Gemini TTS on
-  *.googleapis.com, which this network already allows) or owner approval to open another host.
+- Gemini TTS free-tier quota for TTS models is not confirmed; one request per video is used to stay
+  within small daily limits. On HTTP 429 the tool retries with backoff.
 - MP4s are stored in this public git repo (~12 MB each at CRF 18). Fine for months; move to R2 or prune later.
