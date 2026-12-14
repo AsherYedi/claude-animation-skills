@@ -1,0 +1,110 @@
+{
+ "topic": "Ke mana sebenarnya file yang sudah dihapus?",
+ "researched_on": "2026-12-15",
+ "claims": [
+  {
+   "claim": "Menghapus file biasa (termasuk mengosongkan Recycle Bin) menghapus/menandai entri file di sistem berkas sebagai bebas; isi data di disk tidak langsung ditimpa.",
+   "confidence": "established",
+   "sources": [
+    {
+     "title": "Master File Table (Local File Systems)",
+     "publisher": "Microsoft Learn",
+     "url": "https://docs.microsoft.com/en-us/windows/desktop/FileIO/master-file-table",
+     "type": "vendor documentation",
+     "note": "MFT entries of deleted files are marked free and may be reused."
+    },
+    {
+     "title": "SDelete",
+     "publisher": "Microsoft Sysinternals",
+     "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sdelete",
+     "type": "vendor documentation",
+     "note": "Secure delete exists because ordinary deletion leaves data recoverable."
+    },
+    {
+     "title": "NTFS File Recovery",
+     "publisher": "The Sleuth Kit wiki",
+     "url": "https://wiki.sleuthkit.org/NTFS-File-Recovery/",
+     "type": "forensics reference",
+     "note": "Deleted MFT entry flagged unused; cluster bitmap updated; content remains."
+    }
+   ]
+  },
+  {
+   "claim": "Di hard disk (HDD), data yang dihapus bertahan sampai lokasinya dipakai/ditimpa data baru, sehingga software pemulihan sering berhasil.",
+   "confidence": "established",
+   "sources": [
+    {
+     "title": "How to use SDelete to ensure deleted data is gone for good",
+     "publisher": "TechTarget",
+     "url": "https://www.techtarget.com/cybersecurity/tutorial/How-to-use-SDelete-to-ensure-deleted-data-is-gone-for-good",
+     "type": "technical article",
+     "note": "Delete marks space unallocated; contents remain until another application uses that space."
+    },
+    {
+     "title": "Recovering Deleted Files: What Impacts Recoverability?",
+     "publisher": "Ontrack",
+     "url": "https://www.ontrack.com/en-us/blog/the-low-down-on-recovering-deleted-files",
+     "type": "data recovery vendor"
+    }
+   ]
+  },
+  {
+   "claim": "Di SSD, perintah TRIM memberi tahu SSD blok mana yang tidak terpakai; pengontrol lalu menghapusnya (garbage collection), sehingga pemulihan biasanya jauh lebih sulit. Ini bukan jaminan: TRIM tidak selalu terkirim (mis. sebagian enclosure USB/RAID, sistem berkas tertentu), dan hasil bervariasi per merek dan waktu.",
+   "confidence": "established with known exceptions",
+   "sources": [
+    {
+     "title": "SSD Forensic: Evidence Generation and Forensic Research on Solid State Drives Using Trim Analysis",
+     "publisher": "arXiv (Hadi et al., 2023)",
+     "url": "https://arxiv.org/abs/2307.10192v1",
+     "type": "academic preprint"
+    },
+    {
+     "title": "Recovering Evidence from SSD Drives in 2014: Understanding TRIM, Garbage Collection and Exclusions",
+     "publisher": "Forensic Focus",
+     "url": "https://www.forensicfocus.com/articles/recovering-evidence-from-ssd-drives-in-2014-understanding-trim-garbage-collection-and-exclusions/",
+     "type": "forensics article",
+     "note": "Lists cases where TRIM is not issued."
+    }
+   ]
+  },
+  {
+   "claim": "Untuk penghapusan yang benar-benar aman, gunakan perintah sanitize/secure erase bawaan perangkat atau enkripsi (crypto erase); menimpa ulang (overwrite) tidak andal di flash/SSD karena wear-leveling.",
+   "confidence": "established",
+   "sources": [
+    {
+     "title": "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (supersedes Rev. 1)",
+     "publisher": "NIST",
+     "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+     "type": "government standard"
+    },
+    {
+     "title": "NIST SP 800-88 Rev. 1",
+     "publisher": "NIST",
+     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf",
+     "type": "government standard (withdrawn, historical)"
+    },
+    {
+     "title": "Reliably Erasing Data From Flash-Based Solid State Drives (FAST '11)",
+     "publisher": "USENIX / UC San Diego (Wei, Grupp, Spada, Swanson)",
+     "url": "https://static.usenix.org/event/fast11/tech/full_papers/Wei.pdf",
+     "type": "peer-reviewed paper",
+     "note": "Built-in erase commands can sanitize SSDs but some implementations were buggy; single-file overwrite is unreliable."
+    }
+   ]
+  }
+ ],
+ "misconceptions": [
+  "'Hapus = hilang permanen'",
+  "'Data SSD yang dihapus pasti tidak bisa dipulihkan'",
+  "'Menimpa file berkali-kali juga aman di SSD'"
+ ],
+ "nuances_kept": [
+  "HDD: 'sering bisa dipulihkan', bukan 'selalu'",
+  "SSD: 'biasanya jauh lebih sulit', bukan 'mustahil'",
+  "Hapus aman = fitur bawaan perangkat atau enkripsi, bukan sekadar timpa ulang"
+ ],
+ "simplifications": [
+  "'Daftar isi' = tabel sistem berkas (MFT di NTFS, inode di ext4/APFS)",
+  "'Blok' = cluster/sektor (HDD) atau page/block NAND (SSD)"
+ ]
+}

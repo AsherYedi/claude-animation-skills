@@ -1,0 +1,53 @@
+{
+ "production_date": "2026-12-15",
+ "mode": "TEST",
+ "topic": "Ke mana sebenarnya file yang sudah dihapus?",
+ "category": "Teknologi dan sistem komputer",
+ "title": "Ke mana file yang dihapus?",
+ "hook": "File yang kamu hapus, sebenarnya belum tentu hilang.",
+ "duration_s": 44.774,
+ "episode_dir": "episodes/file-yang-dihapus",
+ "output_dir": "productions/2026-12-15-ke-mana-file-yang-dihapus",
+ "animation": {
+  "engine": "Unseen Layer engine (three.js low-poly, deterministic renderAt, headless Chromium + SwiftShader CPU)",
+  "foundation": "claude-animation-skills zach-d-films engine pattern (frame-by-frame Playwright -> ffmpeg) and low-poly/breakdown styles, restyled to the brand",
+  "style": "retro low-poly isometric, layer-dive (surface -> file table -> storage blocks), exploded/cutaway"
+ },
+ "voice": {
+  "engine": "Piper (piper-tts 1.9.1)",
+  "voice": "id_ID-news_tts-medium",
+  "length_scale": 0.88,
+  "licence_note": "dataset licence not verified from this environment"
+ },
+ "music": "original, procedurally synthesised in tools/mix.py (no third-party audio)",
+ "qa": {
+  "automated_passed": true,
+  "critical_failures": [],
+  "asr_word_match": "word match 0.91",
+  "manual_review": [
+   "Contact sheet + 30 stills reviewed: brand palette, layer meter, subtitles inside safe zone, no watermark, no broken materials",
+   "Script checked against sources.json: hedged claims kept ('sering', 'biasanya'); hook matches payoff",
+   "Narration ~19 dB above music/SFX in pauses; no clipping (max -1.4 dB)"
+  ],
+  "known_limits": [
+   "Piper voice is clear but newsreader-like, less expressive than commercial TTS",
+   "Owner listening test still needed for pronunciation nuance"
+  ]
+ },
+ "caption": "File yang dihapus ternyata belum tentu benar-benar hilang.",
+ "hashtags": [
+  "#UnseenLayer",
+  "#Teknologi",
+  "#Edukasi"
+ ],
+ "buffer": {
+  "organization": "My organization",
+  "channel": "TikTok unseen.layer (6b20286bb77058c040bfe2a5)",
+  "connectivity": "verified read-only 2026-12-15",
+  "post_id": null,
+  "status": "not created (TEST mode)",
+  "due_at": null
+ },
+ "final_mp4_sha256": "5e18bab75be88c8dd19ef8c0d1f55c135e56cbcd3859173dc1c320d6c14c2c96",
+ "final_mp4_bytes": 11935975
+}

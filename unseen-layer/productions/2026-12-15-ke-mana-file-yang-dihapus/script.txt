@@ -1,0 +1,11 @@
+Ke mana sebenarnya file yang sudah dihapus?
+
+File yang kamu hapus, sebenarnya belum tentu hilang.
+Recycle Bin sudah kosong, file-nya lenyap dari layar.
+Tapi sistem cuma menghapus alamatnya dari daftar isi.
+Isinya masih ada, tempatnya saja ditandai kosong.
+Di hard disk, data itu bertahan sampai tertimpa data baru. Makanya sering bisa dipulihkan.
+Di SSD, lain cerita. Lewat perintah TRIM, sistem memberi tahu SSD blok mana yang tak terpakai.
+SSD lalu membersihkannya, jadi pemulihan biasanya jauh lebih sulit.
+Untuk benar-benar aman, pakai fitur hapus aman atau enkripsi.
+Jadi, menghapus file awalnya cuma menghapus alamat. Isinya baru hilang saat ditimpa atau dibersihkan.

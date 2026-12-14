@@ -1,0 +1,93 @@
+# Unseen Layer production pipeline
+
+Read this at the start of every scheduled run. It turns the owner's instructions (in the scheduled
+task's prompt) into concrete commands. All paths are relative to `unseen-layer/` unless stated.
+
+## 0. Pre-flight (every run)
+
+1. `bash bootstrap.sh` — installs node deps, piper-tts, the Indonesian voice and Whisper (cached in
+   `~/.cache/unseen-layer/models`, ~700 MB on a fresh container, a few minutes).
+2. Buffer (read-only in TEST): `get_account` → org "My organization" `6b202830e1b2429d922181d0`;
+   `list_channels` → TikTok `unseen.layer` `6b20286bb77058c040bfe2a5`; `get_channel` (queue paused?
+   `defaultToReminders` must stay false for automatic publishing); `list_posts` with
+   `status: ["scheduled","needs_approval","draft"]` for that channel. If ≥ 7 pending videos: skip
+   production and report. If Buffer tools are missing from the session: report it, still produce.
+3. Read `history/history.json`. Pick a topic not covered (same mechanism counts as covered).
+   Rotate content pillars; avoid reusing a hook pattern used in the last 5 entries.
+
+## 1. Research → `sources.json`
+
+At least two credible sources per key claim (standards bodies, vendor docs, peer-reviewed papers,
+government/university pages). Record `{claim, sources:[{title,url,publisher,type}], confidence}`,
+plus `misconceptions` and `nuances_kept` (e.g. "TRIM usually, not always"). If you cannot verify,
+pick another topic. Never invent URLs: only cite pages that a search actually returned.
+
+## 2. Episode files → `episodes/<slug>/`
+
+- `narration.json`: segments → chunks. `show` = subtitle (≤ 44 chars, `*word*` = orange emphasis),
+  `say` = what the voice reads. Respell English terms for the Indonesian voice, e.g.
+  file→`fail`, SSD→`es es de`, Recycle Bin→`Rii-saikel bin`, hard disk→`hardisk`, recovery→`rikoferi`.
+  Target 30–45 s total: about 95 words at `length_scale` 0.88. One idea per segment.
+- `scene.js`: `export async function build(ctx) { ...; return t => {...} }`. Use `seg(id)`/`ch(id,i)`
+  for every timing so animation follows the real narration. Reuse `engine/lib/prims.js`
+  (fileCard, bin, blockGrid, padlock, pulse, trace, arm...) and add new reusable prims there.
+  Copy `episodes/file-yang-dihapus/scene.js` as the reference for structure (camera keyframes,
+  labels, layer meter, payoff, signature).
+- `cues.json`: sound effects at `seg:<id>.start|end±s` or `chunk:<id>.<i>.start|end±s`
+  (types: click tick toss thud whoosh scratch rise ping sweep lock sig).
+
+## 3. Produce → `productions/<YYYY-MM-DD>-<slug>/`
+
+```bash
+P=productions/<date>-<slug>; E=episodes/<slug>
+python3 tools/tts.py $E $P                                   # narration.wav + timing.json (audio-derived)
+python3 tools/transcribe.py $P/narration.wav $P/timing.json   # pronunciation check before rendering
+node engine/render.mjs <slug> $P stills 1,5,10,15,20,25,30,35,40 /tmp/stills   # look at them
+node engine/render.mjs <slug> $P video $P/video_silent.mp4 30   # ~1-3 min on 4 CPUs
+python3 tools/mix.py $E $P $P/video_silent.mp4 $P/final.mp4
+python3 tools/qa.py $P                                        # qa.json + qa_contact.png
+node engine/render.mjs <slug> $P stills <hook-time> /tmp/th && cp /tmp/th/t_*.png $P/thumbnail.png
+```
+
+Look at the stills and `qa_contact.png` yourself (Read the PNG). Fix and re-render at most 2 times.
+Delete `video_silent.mp4` and `narration.wav` only after QA (keep `timing.json`).
+
+Brand rules the engine already enforces: palette #101010 / #F5E9D4 / #E87824 / #777777,
+Inter Tight + Inter + JetBrains Mono, layer meter top-left (LAPISAN 0n · name), subtitles centred
+at y≈1300–1500 (clear of TikTok's bottom caption zone and right-hand buttons), title question in the
+hook, short "UNSEEN LAYER" signature at the end. Keep labels out of the top 180 px.
+
+## 4. Artifacts (per production)
+
+`final.mp4`, `thumbnail.png`, `script.txt` (spoken script, display spelling), `caption.txt`
+(5–15 words + 2–4 hashtags incl. #UnseenLayer), `sources.json`, `metadata.json`
+(topic, category, title, hook, duration, style, QA summary + manual review notes, caption,
+hashtags, mode, buffer: {post_id, status, due_at} or null), `qa.json`, `qa_contact.png`, `timing.json`.
+
+## 5. Publishing by mode
+
+- TEST: no Buffer writes.
+- REVIEW: `upload_asset` with `file:{name:"final.mp4", size:<bytes>}` → PUT the file with
+  `curl --fail-with-body -X PUT --data-binary @final.mp4 "<upload.url>"` → poll `list_assets` until
+  ready → `create_post` with `saveToDraft: true`, `schedulingType: "automatic"`, TikTok channel only,
+  `metadata.tiktok.isAiGenerated: true`.
+- AUTONOMOUS: same upload, then `create_post` `mode: "addToQueue"`, `schedulingType: "automatic"`,
+  `metadata.tiktok.isAiGenerated: true`. Before creating, `list_posts` and make sure no post with the
+  same caption/asset exists (retry safety). Record post id, status and `dueAt` from the response.
+  A queued post is not a published post.
+
+## 6. History + persistence
+
+Append an entry to `history/history.json` (fields listed in the owner's Section 17), then commit
+`productions/<dir>` and `history/history.json` and push to `claude/relaxed-darwin-ltpq5d`
+(fetch + merge if it moved; never force-push). Never commit credentials or `~/.cache` models.
+
+## Known limitations (as of 2026-12-15)
+
+- Voice: Piper `id_ID-news_tts-medium` (offline, free). Intelligible and correctly pronounced per
+  Whisper checks, but it is a newsreader-style neural voice, less expressive than commercial TTS.
+  The voice model's dataset licence ("news_tts") could not be verified from this environment
+  (huggingface.co is blocked); the owner should confirm it before commercial use.
+- Better voices need either an allowed host + API key (e.g. Google Cloud TTS / Gemini TTS on
+  *.googleapis.com, which this network already allows) or owner approval to open another host.
+- MP4s are stored in this public git repo (~12 MB each at CRF 18). Fine for months; move to R2 or prune later.

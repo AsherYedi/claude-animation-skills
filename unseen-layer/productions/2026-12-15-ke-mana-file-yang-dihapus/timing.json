@@ -1,0 +1,217 @@
+{
+ "duration": 44.774,
+ "voice": "piper id_ID-news_tts-medium",
+ "length_scale": 0.88,
+ "segments": [
+  {
+   "id": "hook",
+   "start": 0.2,
+   "end": 3.319,
+   "chunks": [
+    {
+     "show": "File yang kamu hapus,",
+     "say": "Fail yang kamu hapus,",
+     "start": 0.2,
+     "end": 1.484
+    },
+    {
+     "show": "sebenarnya *belum tentu hilang.*",
+     "say": "sebenarnya belum tentu hilang.",
+     "start": 1.484,
+     "end": 3.319
+    }
+   ],
+   "boundary_source": "estimate"
+  },
+  {
+   "id": "surface",
+   "start": 3.639,
+   "end": 6.985,
+   "chunks": [
+    {
+     "show": "Recycle Bin sudah kosong,",
+     "say": "Risaikel bin sudah kosong,",
+     "start": 3.639,
+     "end": 6.209
+    },
+    {
+     "show": "file-nya lenyap dari layar.",
+     "say": "failnya lenyap dari layar.",
+     "start": 6.209,
+     "end": 6.985
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  },
+  {
+   "id": "index",
+   "start": 7.205,
+   "end": 10.447,
+   "chunks": [
+    {
+     "show": "Tapi sistem cuma menghapus *alamatnya*",
+     "say": "Tapi sistem cuma menghapus alamatnya",
+     "start": 7.205,
+     "end": 9.449
+    },
+    {
+     "show": "dari daftar isi.",
+     "say": "dari daftar isi.",
+     "start": 9.449,
+     "end": 10.447
+    }
+   ],
+   "boundary_source": "estimate"
+  },
+  {
+   "id": "remains",
+   "start": 10.647,
+   "end": 13.904,
+   "chunks": [
+    {
+     "show": "*Isinya masih ada,*",
+     "say": "Isinya masih ada,",
+     "start": 10.647,
+     "end": 11.977
+    },
+    {
+     "show": "tempatnya saja ditandai kosong.",
+     "say": "tempatnya saja ditandai kosong.",
+     "start": 11.977,
+     "end": 13.904
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  },
+  {
+   "id": "hdd",
+   "start": 14.224,
+   "end": 19.75,
+   "chunks": [
+    {
+     "show": "Di hard disk, data itu bertahan",
+     "say": "Di hardisk, data itu bertahan",
+     "start": 14.224,
+     "end": 16.066
+    },
+    {
+     "show": "sampai *tertimpa* data baru.",
+     "say": "sampai tertimpa data baru.",
+     "start": 16.066,
+     "end": 17.564
+    },
+    {
+     "show": "Makanya sering bisa dipulihkan.",
+     "say": "Makanya, sering bisa dipulihkan.",
+     "start": 17.564,
+     "end": 19.75
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  },
+  {
+   "id": "trim",
+   "start": 20.07,
+   "end": 27.008,
+   "chunks": [
+    {
+     "show": "Di SSD, lain cerita.",
+     "say": "Di es es de, lain cerita.",
+     "start": 20.07,
+     "end": 22.11
+    },
+    {
+     "show": "Lewat perintah *TRIM*,",
+     "say": "Lewat perintah trim,",
+     "start": 22.11,
+     "end": 23.0
+    },
+    {
+     "show": "sistem memberi tahu SSD",
+     "say": "sistem memberi tahu es es de,",
+     "start": 23.0,
+     "end": 25.103
+    },
+    {
+     "show": "blok mana yang tak terpakai.",
+     "say": "blok mana yang tak terpakai.",
+     "start": 25.103,
+     "end": 27.008
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  },
+  {
+   "id": "gc",
+   "start": 27.208,
+   "end": 31.624,
+   "chunks": [
+    {
+     "show": "SSD lalu *membersihkannya*,",
+     "say": "Es es de lalu membersihkannya,",
+     "start": 27.208,
+     "end": 29.074
+    },
+    {
+     "show": "jadi pemulihan biasanya jauh lebih sulit.",
+     "say": "jadi pemulihan biasanya jauh lebih sulit.",
+     "start": 29.074,
+     "end": 31.624
+    }
+   ],
+   "boundary_source": "estimate"
+  },
+  {
+   "id": "secure",
+   "start": 31.944,
+   "end": 35.901,
+   "chunks": [
+    {
+     "show": "Untuk benar-benar aman,",
+     "say": "Untuk benar-benar aman,",
+     "start": 31.944,
+     "end": 33.364
+    },
+    {
+     "show": "pakai fitur *hapus aman* atau *enkripsi*.",
+     "say": "pakai fitur hapus aman, atau enkripsi.",
+     "start": 33.364,
+     "end": 35.901
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  },
+  {
+   "id": "payoff",
+   "start": 36.221,
+   "end": 43.174,
+   "chunks": [
+    {
+     "show": "Jadi, menghapus file",
+     "say": "Jadi, menghapus fail,",
+     "start": 36.221,
+     "end": 37.667
+    },
+    {
+     "show": "awalnya cuma menghapus *alamat*.",
+     "say": "awalnya cuma menghapus alamat.",
+     "start": 37.667,
+     "end": 39.571
+    },
+    {
+     "show": "Isinya baru hilang",
+     "say": "Isinya baru hilang,",
+     "start": 39.571,
+     "end": 40.831
+    },
+    {
+     "show": "saat *ditimpa* atau *dibersihkan*.",
+     "say": "saat ditimpa, atau dibersihkan.",
+     "start": 40.831,
+     "end": 43.174
+    }
+   ],
+   "boundary_source": "audio-pauses"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+/* Unseen Layer visual identity. Shared by every episode. */
+@font-face { font-family: 'InterTight'; font-weight: 800; src: url('/kit/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'InterTight'; font-weight: 700; src: url('/kit/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('/kit/fonts/inter-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('/kit/fonts/inter-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Mono'; font-weight: 500; src: url('/kit/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+:root { --ink: #101010; --ivory: #F5E9D4; --orange: #E87824; --gray: #777777; }
+html, body { margin: 0; background: var(--ink); overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#labels, #subs, #title-chip, #layer-meter, #signature, #fade, #vignette { position: absolute; pointer-events: none; }
+#labels { inset: 0; }
+#vignette { inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 42%, rgba(16,16,16,0) 55%, rgba(16,16,16,.55) 100%); }
+
+/* 3D-anchored labels */
+.lbl { position: absolute; transform: translate(-50%, -50%); font: 700 34px/1.1 'InterTight', sans-serif; letter-spacing: .04em;
+  color: var(--ivory); white-space: nowrap; text-transform: uppercase; }
+.lbl.tag { font: 500 28px/1 'Mono', monospace; letter-spacing: .02em; text-transform: none; padding: 10px 16px;
+  background: rgba(16,16,16,.88); border: 2px solid var(--gray); border-radius: 6px; }
+.lbl.tag.hot { border-color: var(--orange); color: var(--orange); }
+.lbl.big { font-size: 46px; }
+.lbl.hot { color: var(--orange); }
+
+/* table rows drawn in DOM, anchored to the 3D panel */
+.tbl { position: absolute; transform: translate(-50%, -50%); width: 640px; font: 500 30px/1 'Mono', monospace; color: var(--ivory); }
+.tbl .hd { font: 800 30px/1 'InterTight', sans-serif; letter-spacing: .12em; color: var(--gray); margin-bottom: 18px; }
+.tbl .row { position: relative; display: flex; justify-content: space-between; padding: 14px 18px; margin: 8px 0;
+  background: rgba(245,233,212,.06); border-left: 4px solid var(--gray); }
+.tbl .row.hot { border-left-color: var(--orange); }
+.tbl .row .strike { position: absolute; left: 10px; top: 50%; height: 5px; background: var(--orange); width: 0; }
+
+/* layer meter: the recurring Unseen Layer depth indicator */
+#layer-meter { left: 72px; top: 196px; color: var(--ivory); }
+#layer-meter .lm-num { font: 500 26px/1 'Mono', monospace; color: var(--orange); letter-spacing: .08em; }
+#layer-meter .lm-name { font: 800 30px/1.2 'InterTight', sans-serif; letter-spacing: .14em; margin-top: 8px; text-transform: uppercase; }
+#layer-meter .lm-bar { width: 220px; height: 4px; background: rgba(245,233,212,.18); margin-top: 14px; }
+#layer-meter .lm-bar i { display: block; height: 100%; background: var(--orange); width: 0; }
+
+#title-chip { left: 72px; right: 160px; top: 300px; font: 800 64px/1.08 'InterTight', sans-serif; color: var(--ivory); letter-spacing: -.01em; }
+#title-chip em { font-style: normal; color: var(--orange); }
+
+/* subtitles: centred, above TikTok's caption zone (bottom ~400px) and clear of the right-hand buttons */
+#subs { left: 90px; right: 170px; top: 1300px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#subs span.line { font: 700 52px/1.18 'Inter', sans-serif; color: var(--ivory); text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.6); }
+#subs b { font-weight: 700; color: var(--orange); }
+
+#signature { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+#signature .sig-line { height: 4px; background: var(--orange); width: 0; margin-bottom: 34px; }
+#signature .sig-word { font: 800 78px/1 'InterTight', sans-serif; letter-spacing: .32em; color: var(--ivory); margin-right: -.32em; }
+#signature .sig-sub { font: 500 28px/1 'Mono', monospace; color: var(--gray); margin-top: 26px; letter-spacing: .06em; }
+#fade { inset: 0; background: var(--ink); opacity: 0; }
+#fade { z-index: 5; } #signature { z-index: 6; }
+.lbl:not(.tag) { text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 18px rgba(16,16,16,.9); }

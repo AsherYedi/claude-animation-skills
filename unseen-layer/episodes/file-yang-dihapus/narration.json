@@ -1,0 +1,153 @@
+{
+ "length_scale": 0.88,
+ "lead_in": 0.2,
+ "tail": 1.4,
+ "segments": [
+  {
+   "id": "hook",
+   "pause_after": 0.32,
+   "chunks": [
+    {
+     "show": "File yang kamu hapus,",
+     "say": "Fail yang kamu hapus,"
+    },
+    {
+     "show": "sebenarnya *belum tentu hilang.*",
+     "say": "sebenarnya belum tentu hilang."
+    }
+   ]
+  },
+  {
+   "id": "surface",
+   "pause_after": 0.22,
+   "chunks": [
+    {
+     "show": "Recycle Bin sudah kosong,",
+     "say": "Risaikel bin sudah kosong,"
+    },
+    {
+     "show": "file-nya lenyap dari layar.",
+     "say": "failnya lenyap dari layar."
+    }
+   ]
+  },
+  {
+   "id": "index",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Tapi sistem cuma menghapus *alamatnya*",
+     "say": "Tapi sistem cuma menghapus alamatnya"
+    },
+    {
+     "show": "dari daftar isi.",
+     "say": "dari daftar isi."
+    }
+   ]
+  },
+  {
+   "id": "remains",
+   "pause_after": 0.32,
+   "chunks": [
+    {
+     "show": "*Isinya masih ada,*",
+     "say": "Isinya masih ada,"
+    },
+    {
+     "show": "tempatnya saja ditandai kosong.",
+     "say": "tempatnya saja ditandai kosong."
+    }
+   ]
+  },
+  {
+   "id": "hdd",
+   "pause_after": 0.32,
+   "chunks": [
+    {
+     "show": "Di hard disk, data itu bertahan",
+     "say": "Di hardisk, data itu bertahan"
+    },
+    {
+     "show": "sampai *tertimpa* data baru.",
+     "say": "sampai tertimpa data baru."
+    },
+    {
+     "show": "Makanya sering bisa dipulihkan.",
+     "say": "Makanya, sering bisa dipulihkan."
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Di SSD, lain cerita.",
+     "say": "Di es es de, lain cerita."
+    },
+    {
+     "show": "Lewat perintah *TRIM*,",
+     "say": "Lewat perintah trim,"
+    },
+    {
+     "show": "sistem memberi tahu SSD",
+     "say": "sistem memberi tahu es es de,"
+    },
+    {
+     "show": "blok mana yang tak terpakai.",
+     "say": "blok mana yang tak terpakai."
+    }
+   ]
+  },
+  {
+   "id": "gc",
+   "pause_after": 0.32,
+   "chunks": [
+    {
+     "show": "SSD lalu *membersihkannya*,",
+     "say": "Es es de lalu membersihkannya,"
+    },
+    {
+     "show": "jadi pemulihan biasanya jauh lebih sulit.",
+     "say": "jadi pemulihan biasanya jauh lebih sulit."
+    }
+   ]
+  },
+  {
+   "id": "secure",
+   "pause_after": 0.32,
+   "chunks": [
+    {
+     "show": "Untuk benar-benar aman,",
+     "say": "Untuk benar-benar aman,"
+    },
+    {
+     "show": "pakai fitur *hapus aman* atau *enkripsi*.",
+     "say": "pakai fitur hapus aman, atau enkripsi."
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Jadi, menghapus file",
+     "say": "Jadi, menghapus fail,"
+    },
+    {
+     "show": "awalnya cuma menghapus *alamat*.",
+     "say": "awalnya cuma menghapus alamat."
+    },
+    {
+     "show": "Isinya baru hilang",
+     "say": "Isinya baru hilang,"
+    },
+    {
+     "show": "saat *ditimpa* atau *dibersihkan*.",
+     "say": "saat ditimpa, atau dibersihkan."
+    }
+   ]
+  }
+ ]
+}
