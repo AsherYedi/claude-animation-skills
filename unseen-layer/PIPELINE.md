@@ -27,12 +27,23 @@ pick another topic. Never invent URLs: only cite pages that a search actually re
 - `narration.json`: segments → chunks. `show` = subtitle (≤ 44 chars, `*word*` = orange emphasis),
   `say` = what the voice reads. Respell English terms for the Indonesian voice, e.g.
   file→`fail`, SSD→`es es de`, Recycle Bin→`Rii-saikel bin`, hard disk→`hardisk`, recovery→`rikoferi`.
-  Target 30–45 s total: about 95 words at `length_scale` 0.88. One idea per segment.
+  Target 30–45 s total: about 90 words at `length_scale` 0.88. One idea per segment.
 - `scene.js`: `export async function build(ctx) { ...; return t => {...} }`. Use `seg(id)`/`ch(id,i)`
   for every timing so animation follows the real narration. Reuse `engine/lib/prims.js`
   (fileCard, bin, blockGrid, padlock, pulse, trace, arm...) and add new reusable prims there.
   Copy `episodes/file-yang-dihapus/scene.js` as the reference for structure (camera keyframes,
   labels, layer meter, payoff). Do not call `signature()`.
+- Script style (owner request 2026-12-15: "jangan monoton"). The reference is
+  `episodes/file-yang-dihapus/narration.json`. Rules:
+  1. Hook in the first 3 s: a concrete thing the viewer does ("Kamu hapus file...") + a short
+     twist ("Hilang? *Belum tentu.*"). Never open with a definition or "Tahukah kamu".
+  2. Talk to the viewer ("kamu", "ayo"), conversational Indonesian, no textbook phrasing.
+  3. Vary rhythm: mix 2-3 word punches with longer lines. No run of 3+ same-shaped sentences.
+  4. At least one "Tapi..." turn where the expectation flips; say it out loud in the visual too.
+  5. One concrete image/metaphor per idea (coret nama di daftar isi, membisiki SSD), and the
+     scene must show exactly that image while it is spoken (sync camera moves to the chunk).
+  6. At most 2 rhetorical questions. Payoff line mirrors the hook and is a one-liner people repeat.
+  7. Accuracy beats punch: keep hedges like "biasanya", "sering" where the fact is not universal.
 - `cues.json`: sound effects at `seg:<id>.start|end±s` or `chunk:<id>.<i>.start|end±s`
   (types: click tick toss thud whoosh scratch rise ping sweep lock).
 

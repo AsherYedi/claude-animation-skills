@@ -55,8 +55,8 @@ export async function build(x) {
   const lock = P.padlock(); lock.scale.setScalar(1.1); scene.add(lock);
 
   const tags = {
-    present: label('present', 'data masih ada', 'lbl tag hot'),
-    empty: label('empty', 'status: kosong', 'lbl tag'),
+    present: label('present', 'masih utuh', 'lbl tag hot'),
+    empty: label('empty', 'status: boleh dipakai', 'lbl tag'),
     newd: label('newd', 'data baru', 'lbl tag'),
     rec: label('rec', 'bisa dipulihkan', 'lbl tag hot'),
     os: label('os', 'sistem', 'lbl tag'),
@@ -67,8 +67,8 @@ export async function build(x) {
     hard: label('hard', 'pemulihan: sulit', 'lbl tag'),
     sec1: label('sec1', 'hapus aman', 'lbl tag hot'),
     sec2: label('sec2', 'enkripsi', 'lbl tag hot'),
-    step1: label('step1', '1 · alamat dihapus', 'lbl big'),
-    step2: label('step2', '2 · isi hilang: ditimpa / dibersihkan', 'lbl'),
+    step1: label('step1', '1 · nama dicoret', 'lbl big'),
+    step2: label('step2', '2 · isi hilang saat ditimpa / dibersihkan', 'lbl'),
   };
 
   // ---------- camera keyframes (time, position, target) ----------
@@ -76,8 +76,8 @@ export async function build(x) {
   const keys = [
     [0, V(5.4, 6.6, 15.5), V(0.1, 1.3, 0)],
     [S('surface') + 1.0, V(4.2, 6.2, 13.2), V(0.4, 1.2, 0)],
-    [S('index') - 0.3, V(3.6, 5.2, 12.2), V(0.3, 0.8, 0)],
-    [S('index') + 1.0, V(4.6, SY + 8.8, 13.4), V(0, SY + 0.9, 0)],      // dive under the surface
+    [ch('surface', 1).start + 0.1, V(3.6, 5.2, 12.2), V(0.3, 0.8, 0)],
+    [S('index') + 0.5, V(4.6, SY + 8.8, 13.4), V(0, SY + 0.9, 0)],      // dive on "turun satu lapis"
     [S('remains') + 0.2, V(3.6, SY + 7.2, 11.0), V(0, SY + 0.2, 0.6)],
     [S('hdd') + 0.4, V(-3.2, SY + 7.6, 11.2), V(-0.2, SY + 0.2, 0.2)],
     [E('hdd') - 0.2, V(-2.0, SY + 6.8, 10.2), V(0, SY + 0.3, 0.4)],
@@ -144,10 +144,10 @@ export async function build(x) {
     const binTxt = emptied ? 'Recycle Bin · kosong' : 'Recycle Bin · 1 item';
     if (binTag.textContent !== binTxt) binTag.textContent = binTxt;
     binTag.className = emptied ? 'lbl tag hot' : 'lbl tag';
-    place(binTag, bin.position.clone().add(V(0, 2.3, 0)), win(t, hook.end - 0.4, S('index') - 0.1, .3, .3));
+    place(binTag, bin.position.clone().add(V(0, 2.3, 0)), win(t, hook.end - 0.4, ch('surface', 1).start + 0.3, .3, .3));
     // desk fades as we dive below it
-    const dive = k(t, S('index') - 0.3, S('index') + 0.9);
-    const surfA = 1 - k(t, S('index') + 0.1, S('index') + 0.8, x => x);
+    const dive = k(t, ch('surface', 1).start + 0.1, S('index') + 0.5);
+    const surfA = 1 - k(t, ch('surface', 1).start + 0.5, S('index') + 0.2, x => x);
     P.setOpacity(surface, surfA);
     bin.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = surfA * (1 - 0.75 * xray); o.material.depthWrite = xray < .5; } });
     card.visible = card.visible && throwF < 0.999;

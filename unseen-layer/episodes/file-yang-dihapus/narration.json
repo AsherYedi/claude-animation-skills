@@ -2,37 +2,38 @@
  "tts": {
   "engine": "auto",
   "model": "gemini-2.5-flash-preview-tts",
-  "voice": "Charon"
+  "voice": "Charon",
+  "style": "Kamu narator pria untuk video edukasi pendek berbahasa Indonesia, gaya bercerita seperti kreator sains yang asyik. Suara tenang tapi penuh rasa penasaran, intonasi hidup dengan naik-turun yang jelas. Kalimat pendek diucapkan tegas dan sedikit menggantung (misalnya 'Hilang? Belum tentu.'), beri penekanan pada kata kunci, dan buat momen 'Tapi...' terdengar seperti belokan cerita. Tempo sedang, tidak terburu-buru, sedikit sinematik. Jeda pendek di antara paragraf. Jangan membacakan instruksi ini."
  },
  "length_scale": 0.88,
  "lead_in": 0.2,
- "tail": 1.2,
+ "tail": 1.0,
  "segments": [
   {
    "id": "hook",
-   "pause_after": 0.32,
+   "pause_after": 0.3,
    "chunks": [
     {
-     "show": "File yang kamu hapus,",
-     "say": "Fail yang kamu hapus,"
+     "show": "Kamu hapus file, lalu kosongkan Recycle Bin.",
+     "say": "Kamu hapus fail, lalu kosongkan Rii-saikel bin."
     },
     {
-     "show": "sebenarnya *belum tentu hilang.*",
-     "say": "sebenarnya belum tentu hilang."
+     "show": "Hilang? *Belum tentu.*",
+     "say": "Hilang? Belum tentu."
     }
    ]
   },
   {
    "id": "surface",
-   "pause_after": 0.22,
+   "pause_after": 0.25,
    "chunks": [
     {
-     "show": "Recycle Bin sudah kosong,",
-     "say": "Risaikel bin sudah kosong,"
+     "show": "Di layar, memang sudah lenyap.",
+     "say": "Di layar, memang sudah lenyap."
     },
     {
-     "show": "file-nya lenyap dari layar.",
-     "say": "failnya lenyap dari layar."
+     "show": "Tapi ayo turun *satu lapis*.",
+     "say": "Tapi ayo turun satu lapis."
     }
    ]
   },
@@ -41,8 +42,8 @@
    "pause_after": 0.2,
    "chunks": [
     {
-     "show": "Tapi sistem cuma menghapus *alamatnya*",
-     "say": "Tapi sistem cuma menghapus alamatnya"
+     "show": "Sistem cuma mencoret *namanya*",
+     "say": "Sistem cuma mencoret namanya"
     },
     {
      "show": "dari daftar isi.",
@@ -52,33 +53,33 @@
   },
   {
    "id": "remains",
-   "pause_after": 0.32,
+   "pause_after": 0.35,
    "chunks": [
     {
-     "show": "*Isinya masih ada,*",
-     "say": "Isinya masih ada,"
+     "show": "Isinya? *Masih utuh.*",
+     "say": "Isinya? Masih utuh."
     },
     {
-     "show": "tempatnya saja ditandai kosong.",
-     "say": "tempatnya saja ditandai kosong."
+     "show": "Cuma ditandai *boleh dipakai*.",
+     "say": "Cuma ditandai boleh dipakai."
     }
    ]
   },
   {
    "id": "hdd",
-   "pause_after": 0.32,
+   "pause_after": 0.35,
    "chunks": [
     {
-     "show": "Di hard disk, data itu bertahan",
-     "say": "Di hardisk, data itu bertahan"
+     "show": "Di hard disk, isinya bertahan",
+     "say": "Di hardisk, isinya bertahan"
     },
     {
      "show": "sampai *tertimpa* data baru.",
      "say": "sampai tertimpa data baru."
     },
     {
-     "show": "Makanya sering bisa dipulihkan.",
-     "say": "Makanya, sering bisa dipulihkan."
+     "show": "Makanya sering bisa diselamatkan.",
+     "say": "Makanya sering bisa diselamatkan."
     }
    ]
   },
@@ -87,16 +88,16 @@
    "pause_after": 0.2,
    "chunks": [
     {
-     "show": "Di SSD, lain cerita.",
-     "say": "Di es es de, lain cerita."
+     "show": "Tapi SSD *beda*.",
+     "say": "Tapi es es de, beda."
     },
     {
      "show": "Lewat perintah *TRIM*,",
      "say": "Lewat perintah trim,"
     },
     {
-     "show": "sistem memberi tahu SSD",
-     "say": "sistem memberi tahu es es de,"
+     "show": "sistem membisiki SSD",
+     "say": "sistem membisiki es es de,"
     },
     {
      "show": "blok mana yang tak terpakai.",
@@ -106,29 +107,29 @@
   },
   {
    "id": "gc",
-   "pause_after": 0.32,
+   "pause_after": 0.35,
    "chunks": [
     {
-     "show": "SSD lalu *membersihkannya*,",
-     "say": "Es es de lalu membersihkannya,"
+     "show": "SSD lalu *membersihkannya* diam-diam,",
+     "say": "Es es de lalu membersihkannya diam-diam,"
     },
     {
-     "show": "jadi pemulihan biasanya jauh lebih sulit.",
-     "say": "jadi pemulihan biasanya jauh lebih sulit."
+     "show": "jadi biasanya sulit dipulihkan.",
+     "say": "jadi biasanya sulit dipulihkan."
     }
    ]
   },
   {
    "id": "secure",
-   "pause_after": 0.32,
+   "pause_after": 0.35,
    "chunks": [
     {
-     "show": "Untuk benar-benar aman,",
-     "say": "Untuk benar-benar aman,"
+     "show": "Kalau mau tuntas,",
+     "say": "Kalau mau tuntas,"
     },
     {
-     "show": "pakai fitur *hapus aman* atau *enkripsi*.",
-     "say": "pakai fitur hapus aman, atau enkripsi."
+     "show": "pakai *hapus aman* atau *enkripsi*.",
+     "say": "pakai hapus aman, atau enkripsi."
     }
    ]
   },
@@ -137,19 +138,19 @@
    "pause_after": 0.2,
    "chunks": [
     {
-     "show": "Jadi, menghapus file",
-     "say": "Jadi, menghapus fail,"
+     "show": "Jadi, menghapus bukan memusnahkan.",
+     "say": "Jadi, menghapus, bukan memusnahkan."
     },
     {
-     "show": "awalnya cuma menghapus *alamat*.",
-     "say": "awalnya cuma menghapus alamat."
+     "show": "Cuma *mencoret nama*.",
+     "say": "Cuma mencoret nama."
     },
     {
      "show": "Isinya baru hilang",
-     "say": "Isinya baru hilang,"
+     "say": "Isinya baru hilang"
     },
     {
-     "show": "saat *ditimpa* atau *dibersihkan*.",
+     "show": "saat *ditimpa*, atau *dibersihkan*.",
      "say": "saat ditimpa, atau dibersihkan."
     }
    ]
