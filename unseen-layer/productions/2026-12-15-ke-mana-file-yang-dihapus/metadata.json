@@ -47,7 +47,10 @@
     "post_id": "6b203d239db49fb932ea359e",
     "mode": "shareNow (owner instruction 2026-12-15)",
     "status_at_creation": "sending",
-    "is_ai_generated": true
+    "is_ai_generated": true,
+    "status": "sent",
+    "sent_at": "2026-12-14T19:03:11.749Z",
+    "tiktok_url": "https://tiktok.com/@unseen.layer/video/7719236962934181138"
   },
   "final_mp4_sha256": "5e18bab75be88c8dd19ef8c0d1f55c135e56cbcd3859173dc1c320d6c14c2c96",
   "final_mp4_bytes": 11935975,

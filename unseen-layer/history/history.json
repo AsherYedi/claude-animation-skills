@@ -22,9 +22,11 @@
       ],
       "buffer_post_id": "6b203d239db49fb932ea359e",
       "scheduled_time": null,
-      "publishing_status": "sent to Buffer with shareNow; Buffer status 'sending' at creation",
+      "publishing_status": "published (Buffer status 'sent')",
       "script": "Kamu hapus file, lalu kosongkan Recycle Bin. Hilang? Belum tentu. Di layar, memang sudah lenyap. Tapi ayo turun satu lapis. Sistem cuma mencoret namanya dari daftar isi. Isinya? Masih utuh. Cuma ditandai boleh dipakai. Di hard disk, isinya bertahan sampai tertimpa data baru. Makanya sering bisa diselamatkan. Tapi SSD beda. Lewat perintah TRIM, sistem membisiki SSD blok mana yang tak terpakai. SSD lalu membersihkannya diam-diam, jadi biasanya sulit dipulihkan. Kalau mau tuntas, pakai hapus aman atau enkripsi. Jadi, menghapus bukan memusnahkan. Cuma mencoret nama. Isinya baru hilang saat ditimpa, atau dibersihkan.",
-      "scheduled_publication_time": "shared now 2026-12-15 02:01 WIB (owner instruction)"
+      "scheduled_publication_time": "shared now, sent 2026-12-15 02:03 WIB (owner instruction)",
+      "published_at": "2026-12-15T02:03:11+07:00",
+      "tiktok_url": "https://tiktok.com/@unseen.layer/video/7719236962934181138"
     }
   ]
 }
