@@ -1,0 +1,93 @@
+{
+ "critical_failures": [],
+ "passed": true,
+ "checks": {
+  "video_stream": {
+   "pass": true,
+   "detail": "h264 1080x1920 yuv420p 30/1"
+  },
+  "audio_stream": {
+   "pass": true,
+   "detail": "aac 48000 Hz ch=1"
+  },
+  "resolution_1080x1920": {
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  "fps_30": {
+   "pass": true,
+   "detail": "30/1"
+  },
+  "codec_h264_yuv420p": {
+   "pass": true,
+   "detail": "h264/yuv420p"
+  },
+  "codec_aac": {
+   "pass": true,
+   "detail": "aac"
+  },
+  "duration_30_45s": {
+   "pass": true,
+   "detail": "43.07s"
+  },
+  "decodes_cleanly": {
+   "pass": true,
+   "detail": "no decoder errors"
+  },
+  "no_black_frames": {
+   "pass": true,
+   "detail": "none"
+  },
+  "no_long_freezes": {
+   "pass": true,
+   "detail": "none"
+  },
+  "no_clipping": {
+   "pass": true,
+   "detail": "max -1.4 dB"
+  },
+  "loudness_about_-14_LUFS": {
+   "pass": true,
+   "detail": "-16.0 LUFS"
+  },
+  "no_unintended_silence": {
+   "pass": true,
+   "detail": "none"
+  },
+  "subtitle_windows_contain_speech": {
+   "pass": true,
+   "detail": "22 subtitle chunks; silent windows: none"
+  },
+  "subtitles_continuous": {
+   "pass": true,
+   "detail": "max gap 0.3 s"
+  },
+  "subtitle_line_length": {
+   "pass": true,
+   "detail": "longest 41 chars"
+  },
+  "asr_matches_script": {
+   "pass": true,
+   "detail": "word match 0.87"
+  },
+  "asr_transcript": "Headphone ini merdambi sync dengan cara menambah suara. Dari luar cuma headphone biasa. Tapi ayo intip ke dalamnya. Ada mikrofon munggil yang terus mendengarkan besing di luar. Disik itu gelombang. Naik turun, naik turun. Chipnya bikin kembarannya tapi terbalik. Bising naik, kembarannya turun. Keduannya bertemu lalu saling meniadakan, yang sampai ketelinga jauh lebih senyap. Tapi, trik ini paling jago melawan dengung rendah dan stabil, kayak mesin pesawat atau AC. Suara tinggi atau mendadak, kayak orang ngobrol, lebih banyak diredam pantalannya. Jadi, sunyinya bukan cuma karena ditutup. Gelombang di lawan gelombang.",
+  "contact_sheet_times": [
+   0.4,
+   3.22,
+   6.04,
+   8.85,
+   11.67,
+   14.49,
+   17.31,
+   20.12,
+   22.94,
+   25.76,
+   28.58,
+   31.4,
+   34.21,
+   37.03,
+   39.85,
+   42.67
+  ]
+ }
+}

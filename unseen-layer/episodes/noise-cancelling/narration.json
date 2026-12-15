@@ -1,0 +1,157 @@
+{
+  "tts": {
+    "engine": "auto",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "Narator pria, kreator sains Indonesia yang asyik. Tenang tapi penasaran, intonasi hidup dan naik-turun jelas, kalimat pendek diucapkan tegas dan sedikit menggantung (misalnya 'Hilang? Belum tentu.'), beri penekanan pada kata kunci, dan momen 'Tapi...' terdengar seperti belokan cerita. Tempo sedang, sedikit sinematik, jeda pendek di antara paragraf.",
+    "tempo": 1.05,
+    "mode": "single-take"
+  },
+  "length_scale": 0.88,
+  "lead_in": 0.2,
+  "tail": 1.0,
+  "segments": [
+    {
+      "id": "hook",
+      "pause_after": 0.3,
+      "chunks": [
+        {
+          "show": "Headphone ini meredam bising",
+          "say": "Headphone ini meredam bising"
+        },
+        {
+          "show": "dengan cara *menambah suara*.",
+          "say": "dengan cara menambah suara."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "pause_after": 0.25,
+      "chunks": [
+        {
+          "show": "Dari luar, cuma headphone biasa.",
+          "say": "Dari luar, cuma headphone biasa."
+        },
+        {
+          "show": "Tapi ayo intip *ke dalamnya*.",
+          "say": "Tapi ayo intip ke dalamnya."
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "pause_after": 0.25,
+      "chunks": [
+        {
+          "show": "Ada mikrofon mungil",
+          "say": "Ada mikrofon mungil"
+        },
+        {
+          "show": "yang terus *mendengarkan* bising di luar.",
+          "say": "yang terus mendengarkan bising di luar."
+        }
+      ]
+    },
+    {
+      "id": "wave",
+      "pause_after": 0.2,
+      "chunks": [
+        {
+          "show": "Bising itu gelombang:",
+          "say": "Bising itu gelombang:"
+        },
+        {
+          "show": "naik, turun, naik, turun.",
+          "say": "naik, turun, naik, turun."
+        }
+      ]
+    },
+    {
+      "id": "anti",
+      "pause_after": 0.25,
+      "chunks": [
+        {
+          "show": "Chip-nya bikin *kembarannya*,",
+          "say": "Chip-nya bikin kembarannya,"
+        },
+        {
+          "show": "tapi *terbalik*.",
+          "say": "tapi terbalik."
+        },
+        {
+          "show": "Bising naik, kembarannya turun.",
+          "say": "Bising naik, kembarannya turun."
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "pause_after": 0.3,
+      "chunks": [
+        {
+          "show": "Keduanya bertemu,",
+          "say": "Keduanya bertemu,"
+        },
+        {
+          "show": "lalu *saling meniadakan*.",
+          "say": "lalu saling meniadakan."
+        },
+        {
+          "show": "Yang sampai ke telinga jauh lebih senyap.",
+          "say": "Yang sampai ke telinga jauh lebih senyap."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "pause_after": 0.25,
+      "chunks": [
+        {
+          "show": "Tapi trik ini paling jago",
+          "say": "Tapi trik ini paling jago"
+        },
+        {
+          "show": "melawan dengung *rendah dan stabil*,",
+          "say": "melawan dengung rendah dan stabil,"
+        },
+        {
+          "show": "kayak mesin pesawat atau AC.",
+          "say": "kayak mesin pesawat atau AC."
+        }
+      ]
+    },
+    {
+      "id": "passive",
+      "pause_after": 0.3,
+      "chunks": [
+        {
+          "show": "Suara tinggi atau mendadak,",
+          "say": "Suara tinggi atau mendadak,"
+        },
+        {
+          "show": "kayak orang ngobrol,",
+          "say": "kayak orang ngobrol,"
+        },
+        {
+          "show": "lebih banyak diredam *bantalannya*.",
+          "say": "lebih banyak diredam bantalannya."
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "pause_after": 0.2,
+      "chunks": [
+        {
+          "show": "Jadi, sunyinya bukan cuma karena ditutup.",
+          "say": "Jadi, sunyinya bukan cuma karena ditutup."
+        },
+        {
+          "show": "*Gelombang dilawan gelombang*.",
+          "say": "Gelombang dilawan gelombang."
+        }
+      ]
+    }
+  ]
+}

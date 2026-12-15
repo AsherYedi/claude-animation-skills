@@ -1,0 +1,58 @@
+{
+  "production_date": "2026-12-15",
+  "mode": "AUTONOMOUS (owner-requested run from the setup session)",
+  "topic": "Bagaimana noise cancellation menghilangkan suara?",
+  "category": "Internal mechanisms of electronic devices",
+  "title": "Kok headphone bisa senyap?",
+  "hook": "Headphone ini meredam bising dengan cara menambah suara.",
+  "duration_s": 43.067,
+  "episode_dir": "episodes/noise-cancelling",
+  "output_dir": "productions/2026-12-15-kenapa-headphone-bisa-senyap",
+  "animation": {
+    "engine": "Unseen Layer engine (three.js low-poly, deterministic renderAt, headless Chromium + SwiftShader CPU)",
+    "foundation": "claude-animation-skills low-poly / breakdown styles restyled to the brand",
+    "style": "cutaway of the ear cup, layer dive to a bead-wave layer",
+    "new_prims": [
+      "headphone",
+      "beadWave"
+    ]
+  },
+  "tts": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "mode": "single-take",
+    "tempo": 1.05
+  },
+  "narrator": "Gemini TTS gemini-3.8-flash-tts, voice Charon (male), single take split by ASR",
+  "music": "original, procedurally synthesised in tools/mix.py",
+  "closing_signature": false,
+  "qa": {
+    "automated_passed": true,
+    "critical_failures": [],
+    "manual_review": [
+      "16 stills + QA contact sheet reviewed: every beat matches its line, labels inside the safe area, no watermark",
+      "Script checked against sources.json; hedges kept ('jauh lebih senyap', 'paling jago', 'lebih banyak diredam')"
+    ]
+  },
+  "caption": "Headphone ini bikin senyap dengan cara menambah suara.",
+  "hashtags": [
+    "#UnseenLayer",
+    "#Teknologi",
+    "#Sains"
+  ],
+  "sources_file": "sources.json",
+  "buffer": {
+    "organization": "My organization",
+    "channel": "TikTok unseen.layer",
+    "asset_id": "6b20aa0dba1b13016dac7d93",
+    "post_id": "6b20acaacc9637228445cdcb",
+    "mode": "addToQueue",
+    "scheduling_type": "automatic",
+    "is_ai_generated": true,
+    "status": "scheduled",
+    "due_at": "2026-12-15T23:57:00.000Z",
+    "due_at_local": "2026-12-16 06:57 WIB",
+    "created_at": "2026-12-15T02:57:46.351Z"
+  }
+}

@@ -118,6 +118,12 @@ Gemini TTS notes (learned 2026-12-15):
   without another API call (saves quota).
 - Buffer media upload host `uploads.buffer.com` is allowed in the Default environment (added 2026-12-15).
 
+Scheduled runs and GitHub (learned 2026-12-15): the first scheduled run could clone this public repo
+but its push was refused ("repository not authorized"), so its episode files were lost (history was
+reconstructed from its report). If push fails, still record the Buffer post id in the final report.
+The fix is on the owner's side: add AsherYedi/claude-animation-skills as a repository of the scheduled task.
+Before choosing a topic, also read Buffer list_posts (sent + scheduled captions) as a second history source.
+
 ## Known limitations (as of 2026-12-15)
 
 - Gemini TTS free-tier quota for TTS models is not confirmed; one request per video is used to stay

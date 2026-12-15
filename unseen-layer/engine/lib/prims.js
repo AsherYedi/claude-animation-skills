@@ -108,3 +108,53 @@ export function arm() {
   g.userData.head = head;
   return g;
 }
+
+// A wave drawn as a string of low-poly beads (WebGL lines are 1 px, beads read well on a phone).
+// set(fn, x0, x1, opacity): bead i sits at x = lerp(x0, x1, i/(n-1)), fn(x, i) -> [y, z].
+export function beadWave(n = 44, color = COL.gray, r = 0.1, o = {}) {
+  const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 0), mat(color, { transparent: true, ...o }), n);
+  const d = new THREE.Object3D();
+  m.userData.set = (fn, x0, x1, opacity = 1, scale = 1) => {
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (x1 - x0) * i / (n - 1), [y, z = 0, s = 1] = fn(x, i);
+      d.position.set(x, y, z); d.scale.setScalar(scale * s); d.updateMatrix(); m.setMatrixAt(i, d.matrix);
+    }
+    m.instanceMatrix.needsUpdate = true;
+    m.material.opacity = opacity; m.material.depthWrite = opacity > .5; m.visible = opacity > 0.003;
+  };
+  m.frustumCulled = false;
+  return m;
+}
+
+// Over-ear headphone. Cups face +-x. The right cup can be exploded: userData.capR (shell + mic) slides
+// out along +x to reveal userData.driver and userData.chip. userData.mic sits on the outer cap.
+export function headphone() {
+  const g = new THREE.Group();
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.15, 5, 18, Math.PI), mat(COL.ink3)); band.position.y = 1.55; g.add(band);
+  edges(band, COL.gray, 0.5);
+  const pad = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.1, 4, 12, Math.PI * 0.5), mat(COL.ivory2)); pad.position.y = 1.55; pad.rotation.z = Math.PI * 0.25; g.add(pad);
+  const cup = (sx) => {
+    const c = new THREE.Group(); c.position.set(sx * 1.75, 1.1, 0);
+    const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.62, 10), mat(COL.ink3)); shell.rotation.z = Math.PI / 2; shell.position.x = sx * 0.22;
+    edges(shell, COL.gray, 0.6);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.9, 0.14, 10), mat(COL.gray2)); cap.rotation.z = Math.PI / 2; cap.position.x = sx * 0.58;
+    const cushion = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.24, 5, 12), mat(COL.ivory2)); cushion.rotation.y = Math.PI / 2; cushion.position.x = -sx * 0.18;
+    const yoke = box(0.12, 0.7, 0.18, COL.gray2); yoke.position.set(sx * 0.1, 0.95, 0);
+    c.add(cushion, yoke);
+    const shellG = new THREE.Group(); shellG.add(shell, cap); c.add(shellG);
+    c.userData = { shellG, cushion };
+    return c;
+  };
+  const L = cup(-1), R = cup(1); g.add(L, R);
+  const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 6), mat(COL.orange, { emissive: COL.orange, ei: .3 }));
+  mic.rotation.z = Math.PI / 2; mic.position.set(0.68, 0.55, 0.2); R.userData.shellG.add(mic);
+  const driver = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.1, 10), mat(COL.ivory2)); ring.rotation.z = Math.PI / 2;
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.28, 10, 1, true), mat(COL.ivory, { })); cone.rotation.z = Math.PI / 2; cone.position.x = -0.1;
+  cone.material.side = THREE.DoubleSide;
+  const magnet = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 8), mat(COL.gray)); magnet.rotation.z = Math.PI / 2; magnet.position.x = 0.14;
+  driver.add(ring, cone, magnet); driver.position.x = -0.02; R.add(driver);
+  const chip = box(0.12, 0.34, 0.4, COL.ivory2); chip.position.set(0.3, 0.5, 0.38); R.add(chip); edges(chip, COL.orange, 0.9);
+  g.userData = { L, R, capR: R.userData.shellG, mic, driver, cone, chip, cushionR: R.userData.cushion, cushionL: L.userData.cushion };
+  return g;
+}

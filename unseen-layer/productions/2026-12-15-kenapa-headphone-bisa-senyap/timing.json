@@ -1,0 +1,239 @@
+{
+ "duration": 43.067,
+ "tts": {
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "mode": "single-take",
+  "tempo": 1.05
+ },
+ "length_scale": 0.88,
+ "segments": [
+  {
+   "id": "hook",
+   "start": 0.2,
+   "end": 3.06,
+   "chunks": [
+    {
+     "show": "Headphone ini meredam bising",
+     "say": "Headphone ini meredam bising",
+     "start": 0.2,
+     "end": 1.605
+    },
+    {
+     "show": "dengan cara *menambah suara*.",
+     "say": "dengan cara *menambah suara*.",
+     "start": 1.605,
+     "end": 3.06
+    }
+   ],
+   "boundary_source": [
+    "estimate"
+   ]
+  },
+  {
+   "id": "surface",
+   "start": 3.36,
+   "end": 7.3,
+   "chunks": [
+    {
+     "show": "Dari luar, cuma headphone biasa.",
+     "say": "Dari luar, cuma headphone biasa.",
+     "start": 3.36,
+     "end": 5.54
+    },
+    {
+     "show": "Tapi ayo intip *ke dalamnya*.",
+     "say": "Tapi ayo intip *ke dalamnya*.",
+     "start": 5.54,
+     "end": 7.3
+    }
+   ],
+   "boundary_source": [
+    "pause"
+   ]
+  },
+  {
+   "id": "mic",
+   "start": 7.55,
+   "end": 10.85,
+   "chunks": [
+    {
+     "show": "Ada mikrofon mungil",
+     "say": "Ada mikrofon mungil",
+     "start": 7.55,
+     "end": 8.87
+    },
+    {
+     "show": "yang terus *mendengarkan* bising di luar.",
+     "say": "yang terus *mendengarkan* bising di luar.",
+     "start": 8.87,
+     "end": 10.85
+    }
+   ],
+   "boundary_source": [
+    "pause"
+   ]
+  },
+  {
+   "id": "wave",
+   "start": 11.1,
+   "end": 15.06,
+   "chunks": [
+    {
+     "show": "Bising itu gelombang:",
+     "say": "Bising itu gelombang:",
+     "start": 11.1,
+     "end": 12.95
+    },
+    {
+     "show": "naik, turun, naik, turun.",
+     "say": "naik, turun, naik, turun.",
+     "start": 12.95,
+     "end": 15.06
+    }
+   ],
+   "boundary_source": [
+    "pause"
+   ]
+  },
+  {
+   "id": "anti",
+   "start": 15.26,
+   "end": 20.94,
+   "chunks": [
+    {
+     "show": "Chip-nya bikin *kembarannya*,",
+     "say": "Chip-nya bikin *kembarannya*,",
+     "start": 15.26,
+     "end": 16.98
+    },
+    {
+     "show": "tapi *terbalik*.",
+     "say": "tapi *terbalik*.",
+     "start": 16.98,
+     "end": 18.2
+    },
+    {
+     "show": "Bising naik, kembarannya turun.",
+     "say": "Bising naik, kembarannya turun.",
+     "start": 18.2,
+     "end": 20.94
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "cancel",
+   "start": 21.19,
+   "end": 27.35,
+   "chunks": [
+    {
+     "show": "Keduanya bertemu,",
+     "say": "Keduanya bertemu,",
+     "start": 21.19,
+     "end": 22.1
+    },
+    {
+     "show": "lalu *saling meniadakan*.",
+     "say": "lalu *saling meniadakan*.",
+     "start": 22.1,
+     "end": 23.82
+    },
+    {
+     "show": "Yang sampai ke telinga jauh lebih senyap.",
+     "say": "Yang sampai ke telinga jauh lebih senyap.",
+     "start": 23.82,
+     "end": 27.35
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "limits",
+   "start": 27.65,
+   "end": 32.75,
+   "chunks": [
+    {
+     "show": "Tapi trik ini paling jago",
+     "say": "Tapi trik ini paling jago",
+     "start": 27.65,
+     "end": 29.083
+    },
+    {
+     "show": "melawan dengung *rendah dan stabil*,",
+     "say": "melawan dengung *rendah dan stabil*,",
+     "start": 29.083,
+     "end": 30.88
+    },
+    {
+     "show": "kayak mesin pesawat atau AC.",
+     "say": "kayak mesin pesawat atau AC.",
+     "start": 30.88,
+     "end": 32.75
+    }
+   ],
+   "boundary_source": [
+    "estimate",
+    "pause"
+   ]
+  },
+  {
+   "id": "passive",
+   "start": 33.0,
+   "end": 37.2,
+   "chunks": [
+    {
+     "show": "Suara tinggi atau mendadak,",
+     "say": "Suara tinggi atau mendadak,",
+     "start": 33.0,
+     "end": 34.55
+    },
+    {
+     "show": "kayak orang ngobrol,",
+     "say": "kayak orang ngobrol,",
+     "start": 34.55,
+     "end": 35.64
+    },
+    {
+     "show": "lebih banyak diredam *bantalannya*.",
+     "say": "lebih banyak diredam *bantalannya*.",
+     "start": 35.64,
+     "end": 37.2
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "payoff",
+   "start": 37.5,
+   "end": 41.867,
+   "chunks": [
+    {
+     "show": "Jadi, sunyinya bukan cuma karena ditutup.",
+     "say": "Jadi, sunyinya bukan cuma karena ditutup.",
+     "start": 37.5,
+     "end": 40.1
+    },
+    {
+     "show": "*Gelombang dilawan gelombang*.",
+     "say": "*Gelombang dilawan gelombang*.",
+     "start": 40.1,
+     "end": 41.867
+    }
+   ],
+   "boundary_source": [
+    "pause"
+   ]
+  }
+ ]
+}

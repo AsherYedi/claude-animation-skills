@@ -27,6 +27,53 @@
       "scheduled_publication_time": "shared now, sent 2026-12-15 02:03 WIB (owner instruction)",
       "published_at": "2026-12-15T02:03:11+07:00",
       "tiktok_url": "https://tiktok.com/@unseen.layer/video/7719236962934181138"
+    },
+    {
+      "date": "2026-12-15",
+      "topic": "Kenapa microwave bisa memanaskan makanan?",
+      "category": "Fisika benda sehari-hari",
+      "title": "Kenapa microwave bisa panas?",
+      "hook": "Di dalam microwave, nggak ada api...",
+      "mechanism": "magnetron 2.45 GHz microwaves; polar water molecules rotate with the alternating field (dielectric heating); shallow penetration + conduction; standing-wave hot/cold spots",
+      "duration_s": 42.9,
+      "voice": "Gemini gemini-3.8-flash-tts Charon",
+      "qa_status": "passed (ASR word match 0.92)",
+      "caption": "Microwave tidak punya api. Panasnya justru datang dari air di makanan.",
+      "hashtags": [
+        "#UnseenLayer",
+        "#Sains",
+        "#Fisika"
+      ],
+      "buffer_post_id": "6b209caecc9637228441b9b5",
+      "buffer_asset_id": "6b209c9f29bf315b913e2dab",
+      "scheduled_time": "2026-12-15T15:46:00Z (22:46 WIB)",
+      "publishing_status": "queued (Buffer status 'scheduled', addToQueue)",
+      "output_location": "LOST: produced by scheduled run cse_01V3EqgJXzL1JjbaSKw27UrM whose git push was refused (repo not attached to the scheduled task); the video itself is stored in Buffer as the asset above",
+      "note": "entry reconstructed by the setup session from that run's report"
+    },
+    {
+      "date": "2026-12-15",
+      "topic": "Bagaimana noise cancellation menghilangkan suara?",
+      "category": "Internal mechanisms of electronic devices",
+      "title": "Kok headphone bisa senyap?",
+      "hook": "Headphone ini meredam bising dengan cara menambah suara.",
+      "mechanism": "feedforward mic picks up noise; DSP plays an inverted (anti-phase) wave; destructive interference; best below ~1 kHz for steady hum; passive cushions for high/sudden sounds",
+      "script": "Headphone ini meredam bising dengan cara menambah suara. Dari luar, cuma headphone biasa. Tapi ayo intip ke dalamnya. Ada mikrofon mungil yang terus mendengarkan bising di luar. Bising itu gelombang: naik, turun, naik, turun. Chip-nya bikin kembarannya, tapi terbalik. Bising naik, kembarannya turun. Keduanya bertemu, lalu saling meniadakan. Yang sampai ke telinga jauh lebih senyap. Tapi trik ini paling jago melawan dengung rendah dan stabil, kayak mesin pesawat atau AC. Suara tinggi atau mendadak, kayak orang ngobrol, lebih banyak diredam bantalannya. Jadi, sunyinya bukan cuma karena ditutup. Gelombang dilawan gelombang.",
+      "sources_file": "productions/2026-12-15-kenapa-headphone-bisa-senyap/sources.json",
+      "animation_style": "cutaway of the ear cup, layer dive to a bead-wave layer",
+      "duration_s": 43.067,
+      "output_location": "productions/2026-12-15-kenapa-headphone-bisa-senyap",
+      "voice": "Gemini gemini-3.8-flash-tts Charon",
+      "qa_status": "passed (ASR word match 0.87)",
+      "caption": "Headphone ini bikin senyap dengan cara menambah suara.",
+      "hashtags": [
+        "#UnseenLayer",
+        "#Teknologi",
+        "#Sains"
+      ],
+      "buffer_post_id": "6b20acaacc9637228445cdcb",
+      "scheduled_time": "2026-12-15T23:57:00Z (2026-12-16 06:57 WIB)",
+      "publishing_status": "queued (Buffer status 'scheduled', addToQueue) - not yet published"
     }
   ]
 }

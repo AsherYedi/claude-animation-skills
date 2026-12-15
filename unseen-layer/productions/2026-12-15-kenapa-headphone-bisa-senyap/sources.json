@@ -1,0 +1,95 @@
+{
+  "topic": "Bagaimana noise cancellation menghilangkan suara?",
+  "researched_on": "2026-12-15",
+  "method_note": "Sources found with web search; claims checked against the search result excerpts. Full texts were not opened from this environment.",
+  "claims": [
+    {
+      "claim": "Headphone ANC memakai mikrofon kecil untuk menangkap bising di sekitar (feedforward di luar cup, feedback di dalam, atau hybrid).",
+      "confidence": "established",
+      "sources": [
+        {
+          "title": "How Do Noise-Canceling Headphones Work?",
+          "publisher": "Sonos",
+          "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work",
+          "type": "vendor article"
+        },
+        {
+          "title": "How noise cancelling headphones work",
+          "publisher": "freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/how-noise-cancelling-headphones-work/",
+          "type": "technical article"
+        }
+      ]
+    },
+    {
+      "claim": "Prosesor membuat sinyal 'anti-bising' dengan fase terbalik yang diputar lewat speaker; bising dan anti-bising saling meniadakan (interferensi destruktif). Algoritma adaptif seperti FxLMS dipakai untuk mengikuti bising.",
+      "confidence": "established",
+      "sources": [
+        {
+          "title": "Active noise control: a tutorial review",
+          "publisher": "Proceedings of the IEEE 87(6):943-973, 1999 (Kuo & Morgan), DOI 10.1109/5.763310",
+          "url": "https://nokia.com/bell-labs/publications-and-media/publications/active-noise-control-a-tutorial-review",
+          "type": "peer-reviewed review"
+        },
+        {
+          "title": "How Do Noise-Canceling Headphones Work?",
+          "publisher": "Sonos",
+          "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work",
+          "type": "vendor article"
+        }
+      ]
+    },
+    {
+      "claim": "ANC paling efektif untuk bising frekuensi rendah yang stabil (dengung mesin, AC); ANC konvensional umumnya terbatas sekitar 1 kHz.",
+      "confidence": "established (exact limit depends on the design)",
+      "sources": [
+        {
+          "title": "ANC Headphones vs Earmuffs (noise isolation research)",
+          "publisher": "RTINGS",
+          "url": "https://www.rtings.com/headphones/learn/research/noise-isolation",
+          "type": "independent measurements"
+        },
+        {
+          "title": "Hybrid ANC paper (conventional ANC limited to about 1 kHz)",
+          "publisher": "Aalborg University (vbn.aau.dk)",
+          "url": "https://vbn.aau.dk/ws/files/697691092/20240116100208_244933_9093.pdf",
+          "type": "academic paper"
+        },
+        {
+          "title": "How do noise-cancelling headphones work?",
+          "publisher": "Splice",
+          "url": "https://splice.com/blog/how-does-noise-cancelling-work/",
+          "type": "article"
+        }
+      ]
+    },
+    {
+      "claim": "Suara tinggi dan mendadak lebih banyak diredam secara pasif oleh bantalan/ear cup, karena ANC sulit mengikuti suara yang cepat dan tak terduga.",
+      "confidence": "established",
+      "sources": [
+        {
+          "title": "ANC Headphones vs Earmuffs",
+          "publisher": "RTINGS",
+          "url": "https://www.rtings.com/headphones/learn/research/noise-isolation",
+          "type": "independent measurements"
+        },
+        {
+          "title": "ICSV25 hybrid ANC paper (passive attenuation effective in mid/high frequencies)",
+          "publisher": "Helmut Schmidt University",
+          "url": "https://www.hsu-hh.de/ant/wp-content/uploads/sites/699/2018/08/ICSV25_full_paper_Rivera_Papantoni_Zoelzer.pdf",
+          "type": "conference paper"
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    "ANC tidak menyerap suara; ia menambahkan suara (anti-bising).",
+    "ANC tidak menghasilkan sunyi total; bising berkurang jauh, terutama di frekuensi rendah.",
+    "Bantalan tetap penting: suara tinggi sebagian besar diredam secara pasif."
+  ],
+  "simplifications": [
+    "'Chip' = prosesor sinyal (DSP) di headphone.",
+    "Gelombang digambar sebagai satu nada sinus; bising nyata adalah campuran banyak frekuensi.",
+    "Ditampilkan satu mikrofon (feedforward); banyak headphone memakai mikrofon dalam juga (hybrid)."
+  ]
+}

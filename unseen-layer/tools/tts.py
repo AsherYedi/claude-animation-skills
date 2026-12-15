@@ -164,6 +164,17 @@ def atempo(x, sr, f):
     y, _ = sf.read(b, dtype="float32"); os.remove(a); os.remove(b); return y
 
 
+def first_word(s):
+    w = "".join(ch for ch in s.lower() if ch.isalnum() or ch == " ").split()
+    return w[0] if w else ""
+
+
+def same_word(a, b):
+    """Fuzzy: ASR misspells ("Cipnya" for "Chip-nya")."""
+    import difflib
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.7
+
+
 def letters(s):
     return sum(ch.isalnum() for ch in s)
 
@@ -182,17 +193,20 @@ def split_take(audio, sr, paras):
     g = [(a, b) for a, b in gaps(audio, sr, min_len=0.1) if a > 0.25 and b < dur - 0.2]
     x16 = np.interp(np.arange(0, len(audio), sr / 16000), np.arange(len(audio)), audio).astype(np.float32)
     bounds = [0.0] + [(a + b) / 2 for a, b in g] + [dur]
-    counts = []
+    counts, texts = [], []
     for s0, s1 in zip(bounds[:-1], bounds[1:]):
         st = rec.create_stream(); st.accept_waveform(16000, x16[int(s0 * 16000):int(s1 * 16000)])
-        rec.decode_stream(st); counts.append(letters(st.result.text))
+        rec.decode_stream(st); counts.append(letters(st.result.text)); texts.append(st.result.text)
     cum = np.cumsum(counts)[:-1] * (sum(letters(p) for p in paras) / max(1, sum(counts)))
     target = np.cumsum([letters(p) for p in paras])[:-1]
     picks, k0 = [], 0
     for j, tg in enumerate(target):
         left = len(target) - j - 1                       # keep room for the remaining cuts
         cand = range(k0, len(g) - left)
-        k = min(cand, key=lambda k: abs(cum[k] - tg))
+        # a cut is better where the speech after it starts with the next segment's first word
+        # (the narrator also pauses dramatically inside sentences, e.g. after "Chip-nya,")
+        nxt = first_word(paras[j + 1])
+        k = min(cand, key=lambda k: abs(cum[k] - tg) - (8 if same_word(first_word(texts[k + 1]), nxt) else 0))
         picks.append(k); k0 = k + 1
     print("  cuts at", [round((g[k][0] + g[k][1]) / 2, 2) for k in picks],
           "error (letters)", [int(cum[k] - tg) for k, tg in zip(picks, target)])

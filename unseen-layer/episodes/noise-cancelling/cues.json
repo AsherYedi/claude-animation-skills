@@ -1,0 +1,46 @@
+[
+ {
+  "at": "chunk:hook.1.start+0.3",
+  "type": "sweep"
+ },
+ {
+  "at": "chunk:surface.1.start+0.2",
+  "type": "whoosh"
+ },
+ {
+  "at": "seg:mic.start+0.1",
+  "type": "ping"
+ },
+ {
+  "at": "seg:wave.start-0.25",
+  "type": "whoosh"
+ },
+ {
+  "at": "chunk:anti.0.start+0.2",
+  "type": "click"
+ },
+ {
+  "at": "chunk:anti.2.start",
+  "type": "tick"
+ },
+ {
+  "at": "chunk:cancel.1.start+0.1",
+  "type": "sweep"
+ },
+ {
+  "at": "chunk:limits.1.start+0.1",
+  "type": "tick"
+ },
+ {
+  "at": "chunk:passive.2.start-0.3",
+  "type": "thud"
+ },
+ {
+  "at": "seg:payoff.start",
+  "type": "whoosh"
+ },
+ {
+  "at": "chunk:payoff.1.start+0.1",
+  "type": "ping"
+ }
+]
