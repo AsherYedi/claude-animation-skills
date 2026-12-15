@@ -123,6 +123,7 @@ but its push was refused ("repository not authorized"), so its episode files wer
 reconstructed from its report). If push fails, still record the Buffer post id in the final report.
 The fix is on the owner's side: add AsherYedi/claude-animation-skills as a repository of the scheduled task.
 Before choosing a topic, also read Buffer list_posts (sent + scheduled captions) as a second history source.
+Buffer Ideas titled "UL-HISTORY: <topic>" (list_ideas, includeUntagged) are history notes too; read them.
 
 ## Known limitations (as of 2026-12-15)
 
