@@ -1,0 +1,138 @@
+{
+ "tts": {
+  "engine": "auto",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "Narator pria, kreator sains Indonesia yang asyik. Penasaran, enerjik dari kata pertama, intonasi naik-turun jelas, kalimat pendek diucapkan tegas. Tempo agak cepat, jeda singkat.",
+  "tempo": 1.05,
+  "mode": "single-take",
+  "max_pause": 0.32
+ },
+ "length_scale": 0.88,
+ "lead_in": 0.08,
+ "tail": 0.7,
+ "segments": [
+  {
+   "id": "hook",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Macet *parah*.",
+     "say": "Macet parah."
+    },
+    {
+     "show": "Pas sampai depan,",
+     "say": "Pas sampai depan,"
+    },
+    {
+     "show": "*nggak ada apa-apa*.",
+     "say": "nggak ada apa-apa."
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Nggak ada kecelakaan.",
+     "say": "Nggak ada kecelakaan."
+    },
+    {
+     "show": "Nggak ada lampu merah.",
+     "say": "Nggak ada lampu merah."
+    },
+    {
+     "show": "Terus, *siapa pelakunya?*",
+     "say": "Terus, siapa pelakunya?"
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Satu mobil *ngerem dikit*.",
+     "say": "Satu mobil ngerem dikit."
+    },
+    {
+     "show": "Yang di belakang ngerem *lebih dalam*.",
+     "say": "Yang di belakang ngerem lebih dalam."
+    },
+    {
+     "show": "Belakangnya lagi, sampai *berhenti*.",
+     "say": "Belakangnya lagi, sampai berhenti."
+    }
+   ]
+  },
+  {
+   "id": "wave",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Mobilnya maju,",
+     "say": "Mobilnya maju,"
+    },
+    {
+     "show": "tapi macetnya *jalan mundur*.",
+     "say": "tapi macetnya jalan mundur."
+    },
+    {
+     "show": "Kayak gelombang.",
+     "say": "Kayak gelombang."
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Peneliti pernah mengetesnya",
+     "say": "Peneliti pernah mengetesnya"
+    },
+    {
+     "show": "di jalan melingkar, tanpa hambatan.",
+     "say": "di jalan melingkar, tanpa hambatan."
+    },
+    {
+     "show": "Macetnya *muncul sendiri*.",
+     "say": "Macetnya muncul sendiri."
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "pause_after": 0.25,
+   "chunks": [
+    {
+     "show": "Tapi di percobaan lain,",
+     "say": "Tapi di percobaan lain,"
+    },
+    {
+     "show": "*satu mobil* yang lajunya stabil",
+     "say": "satu mobil yang lajunya stabil"
+    },
+    {
+     "show": "bisa meredam gelombang itu.",
+     "say": "bisa meredam gelombang itu."
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "pause_after": 0.2,
+   "chunks": [
+    {
+     "show": "Jadi, jangan nempel. Jaga jarak.",
+     "say": "Jadi, jangan nempel. Jaga jarak."
+    },
+    {
+     "show": "Macetnya bisa *berhenti di kamu*.",
+     "say": "Macetnya bisa berhenti di kamu."
+    }
+   ]
+  }
+ ]
+}

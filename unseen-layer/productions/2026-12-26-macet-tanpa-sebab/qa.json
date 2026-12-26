@@ -1,0 +1,105 @@
+{
+ "critical_failures": [],
+ "passed": true,
+ "checks": {
+  "video_stream": {
+   "pass": true,
+   "detail": "h264 1080x1920 yuv420p 30/1"
+  },
+  "audio_stream": {
+   "pass": true,
+   "detail": "aac 48000 Hz ch=1"
+  },
+  "resolution_1080x1920": {
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  "fps_30": {
+   "pass": true,
+   "detail": "30/1"
+  },
+  "codec_h264_yuv420p": {
+   "pass": true,
+   "detail": "h264/yuv420p"
+  },
+  "codec_aac": {
+   "pass": true,
+   "detail": "aac"
+  },
+  "duration_30_45s": {
+   "pass": true,
+   "detail": "30.00s"
+  },
+  "decodes_cleanly": {
+   "pass": true,
+   "detail": "no decoder errors"
+  },
+  "no_black_frames": {
+   "pass": true,
+   "detail": "none"
+  },
+  "no_long_freezes": {
+   "pass": true,
+   "detail": "none"
+  },
+  "frame0_shows_subject": {
+   "pass": true,
+   "detail": "53% of frame 0 differs from the background (need 20)"
+  },
+  "opening_moves": {
+   "pass": true,
+   "detail": "mean change 14.38 per 0.1 s in the first 1.5 s (need 1.0)"
+  },
+  "voice_starts_at_once": {
+   "pass": true,
+   "detail": "first word at 0.08 s"
+  },
+  "no_clipping": {
+   "pass": true,
+   "detail": "max -1.5 dB"
+  },
+  "loudness_about_-14_LUFS": {
+   "pass": true,
+   "detail": "-15.1 LUFS"
+  },
+  "no_unintended_silence": {
+   "pass": true,
+   "detail": "none"
+  },
+  "subtitle_windows_contain_speech": {
+   "pass": true,
+   "detail": "20 subtitle chunks; silent windows: none"
+  },
+  "subtitles_continuous": {
+   "pass": true,
+   "detail": "max gap 0.25 s"
+  },
+  "subtitle_line_length": {
+   "pass": true,
+   "detail": "longest 36 chars"
+  },
+  "asr_matches_script": {
+   "pass": true,
+   "detail": "word match 0.96"
+  },
+  "asr_transcript": "Macet parah. Pas sampai depan, gak ada apa-apa. Nggak ada kecelakaan, nggak ada lampu merah. Terus siapa pelakunya? Satu mobil ngerem dikit, yang di belakang ngerem lebih dalam. Belakangnya lagi sampai berhenti. Mobilnya maju, tapi macetnya jalan mundur, kayak gelombang. Peneliti pernah mengatesnya di jalan melingkar tanpa hambatan. Macetnya muncul sendiri. Tapi di percobaan lain, satu mobil yang lajunya stabil bisa meredam glombang itu. Jadi jangan nempel, jaga jarak, macetnya bisa berhenti di kamu.",
+  "contact_sheet_times": [
+   0.4,
+   2.35,
+   4.29,
+   6.24,
+   8.19,
+   10.13,
+   12.08,
+   14.03,
+   15.97,
+   17.92,
+   19.87,
+   21.81,
+   23.76,
+   25.71,
+   27.65,
+   29.6
+  ]
+ }
+}

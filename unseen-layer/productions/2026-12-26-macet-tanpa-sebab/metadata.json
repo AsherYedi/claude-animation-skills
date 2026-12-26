@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-26",
+ "topic": "Kenapa jalan macet padahal di depan nggak ada apa-apa?",
+ "category": "Transportasi / fisika sehari-hari",
+ "title": "Macet parah, depannya kosong?",
+ "hook": "Macet parah. Pas sampai depan, nggak ada apa-apa.",
+ "mechanism": "gangguan kecil membesar ke belakang (gelombang stop-and-go); muncul di jalan melingkar tanpa hambatan; satu mobil berlaju stabil bisa meredam",
+ "script_file": "productions/2026-12-26-macet-tanpa-sebab/script.txt",
+ "sources_file": "productions/2026-12-26-macet-tanpa-sebab/sources.json",
+ "animation_style": "low-poly, 'day' theme (ivory), car-following simulation",
+ "duration_s": 30.0,
+ "output": "productions/2026-12-26-macet-tanpa-sebab",
+ "qa_status": "passed (ASR 0.96, -15.1 LUFS)",
+ "caption": "Kenapa jalan macet padahal di depan kosong? Pelakunya bisa cuma satu rem.",
+ "hashtags": [
+  "#UnseenLayer",
+  "#Macet",
+  "#LaluLintas",
+  "#Fisika"
+ ],
+ "buffer_post_id": "6b2fbe9e3b7750b7eaff7917",
+ "scheduled_publication_time": "2026-12-26T20:58:00+07:00",
+ "publishing_status": "queued (Buffer status 'scheduled')",
+ "experiment": "first video under PIPELINE 0b: annoyance topic, bright look, 30 s",
+ "mode": "AUTONOMOUS",
+ "buffer": {
+  "post_id": "6b2fbe9e3b7750b7eaff7917",
+  "status": "scheduled",
+  "due_at": "2026-12-26T13:58:00Z"
+ },
+ "manual_review": "Contact sheet and stills reviewed; voice not judged by ear; sources read as search excerpts only."
+}

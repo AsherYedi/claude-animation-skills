@@ -158,3 +158,18 @@ export function headphone() {
   g.userData = { L, R, capR: R.userData.shellG, mic, driver, cone, chip, cushionR: R.userData.cushion, cushionL: L.userData.cushion };
   return g;
 }
+
+// Low-poly car, nose toward -z, about 1.5 long. userData.brake(x): 0..1 lights the brake lamps.
+export function car(color = COL.ivory) {
+  const g = new THREE.Group();
+  const b = box(0.86, 0.34, 1.56, color); b.position.y = 0.32; g.add(b);
+  const cab = box(0.72, 0.3, 0.8, COL.ink3); cab.position.set(0, 0.63, 0.06); g.add(cab);
+  const roof = box(0.66, 0.06, 0.66, color); roof.position.set(0, 0.8, 0.06); g.add(roof);
+  for (const sx of [-1, 1]) for (const z of [-0.48, 0.48]) { const w = box(0.14, 0.28, 0.32, COL.ink); w.position.set(sx * 0.4, 0.16, z); g.add(w); }
+  const lamps = [-1, 1].map(sx => { const l = box(0.26, 0.18, 0.08, 0x5a1410, { emissive: 0xff2a1a, ei: 0 }); l.position.set(sx * 0.28, 0.38, 0.79); g.add(l); return l; });
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.6), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: 0, depthWrite: false }));
+  glow.rotation.x = -Math.PI / 2; glow.position.set(0, 0.03, 1.05); g.add(glow);
+  g.userData = { body: b, roof, brake: x => { lamps.forEach(l => { l.material.emissiveIntensity = 1.6 * x; l.scale.setScalar(1 + .35 * x); }); glow.material.opacity = .55 * x; },
+    paint: c => { b.material.color.setHex(c); roof.material.color.setHex(c); } };
+  return g;
+}

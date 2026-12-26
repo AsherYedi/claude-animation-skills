@@ -33,9 +33,20 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(C.ink, 30, 70);
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
 // controlled lighting: warm key, cool-ish fill kept neutral, faint rim
-scene.add(new THREE.HemisphereLight(0xfff4e6, 0x141210, 0.9));
+const hemi = new THREE.HemisphereLight(0xfff4e6, 0x141210, 0.9); scene.add(hemi);
 const key = new THREE.DirectionalLight(0xfff1dc, 2.0); key.position.set(6, 12, 8); scene.add(key);
 const rim = new THREE.DirectionalLight(0xe87824, 0.35); rim.position.set(-8, 4, -10); scene.add(rim);
+
+// 'day' theme (from 2026-12-26): ivory background, charcoal objects, larger type. Call once in build().
+// Same brand palette as the night look, inverted, so the video is not a dark rectangle in the feed.
+export function setTheme(name) {
+  if (name !== 'day') return;
+  document.body.classList.add('day');
+  renderer.setClearColor(C.ivory, 1);
+  scene.fog = new THREE.Fog(C.ivory, 140, 320);
+  hemi.color.setHex(0xffffff); hemi.groundColor.setHex(0xb9ac96); hemi.intensity = 2.0;
+  key.intensity = 2.4; rim.intensity = 0;
+}
 
 // DOM labels anchored to 3D points
 const labelRoot = document.getElementById('labels');
@@ -82,7 +93,7 @@ export function signature(t, a, sub) {
   sig.querySelector('.sig-sub').textContent = sub;
 }
 
-const ctx = { THREE, scene, camera, renderer, C, P, timing, seg, ch, k, ease, easeOut, back, lerp, clamp, win, label, place, layerMeter, titleChip, signature };
+const ctx = { THREE, scene, camera, renderer, C, P, timing, seg, ch, k, ease, easeOut, back, lerp, clamp, win, label, place, layerMeter, titleChip, signature, setTheme };
 const mod = await import(`/unseen-layer/episodes/${EP}/scene.js`);
 const update = await mod.build(ctx);
 window.__scene = scene;

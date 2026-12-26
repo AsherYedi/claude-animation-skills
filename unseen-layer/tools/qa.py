@@ -50,6 +50,18 @@ def main(prod):
     freezes = re.findall(r"freeze_start: ([\d.]+)", fz)
     check("no_long_freezes", not freezes, freezes or "none", critical=False)
 
+    # the opening decides whether anyone stays: frame 0 must already show the subject, and it must move
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-t", "1.5", "-i", mp4, "-vf", "fps=10,scale=108:192,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True).stdout
+    op = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108).astype(float)
+    bg = np.bincount(op[0].astype(int).ravel(), minlength=256).argmax()
+    filled = float((np.abs(op[0] - bg) > 24).mean() * 100)
+    motion = float(np.abs(np.diff(op, axis=0)).mean())
+    check("frame0_shows_subject", filled >= 20, f"{filled:.0f}% of frame 0 differs from the background (need 20)")
+    check("opening_moves", motion >= 1.0, f"mean change {motion:.2f} per 0.1 s in the first 1.5 s (need 1.0)")
+    first = timing["segments"][0]["chunks"][0]
+    check("voice_starts_at_once", first["start"] <= 0.3, f'first word at {first["start"]} s')
+
     # audio levels
     vd = run(["ffmpeg", "-v", "info", "-i", mp4, "-af", "volumedetect", "-vn", "-f", "null", "-"]).stderr
     mx = float(re.search(r"max_volume: ([-\d.]+) dB", vd).group(1))

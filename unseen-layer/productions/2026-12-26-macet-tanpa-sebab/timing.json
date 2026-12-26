@@ -1,0 +1,209 @@
+{
+ "duration": 30.016,
+ "tts": {
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "mode": "single-take",
+  "tempo": 1.05
+ },
+ "length_scale": 0.88,
+ "segments": [
+  {
+   "id": "hook",
+   "start": 0.08,
+   "end": 3.1,
+   "chunks": [
+    {
+     "show": "Macet *parah*.",
+     "say": "Macet *parah*.",
+     "start": 0.08,
+     "end": 0.54
+    },
+    {
+     "show": "Pas sampai depan,",
+     "say": "Pas sampai depan,",
+     "start": 0.54,
+     "end": 2.38
+    },
+    {
+     "show": "*nggak ada apa-apa*.",
+     "say": "*nggak ada apa-apa*.",
+     "start": 2.38,
+     "end": 3.1
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "cause",
+   "start": 3.3,
+   "end": 6.88,
+   "chunks": [
+    {
+     "show": "Nggak ada kecelakaan.",
+     "say": "Nggak ada kecelakaan.",
+     "start": 3.3,
+     "end": 4.27
+    },
+    {
+     "show": "Nggak ada lampu merah.",
+     "say": "Nggak ada lampu merah.",
+     "start": 4.27,
+     "end": 5.44
+    },
+    {
+     "show": "Terus, *siapa pelakunya?*",
+     "say": "Terus, *siapa pelakunya?*",
+     "start": 5.44,
+     "end": 6.88
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "brake",
+   "start": 7.08,
+   "end": 11.84,
+   "chunks": [
+    {
+     "show": "Satu mobil *ngerem dikit*.",
+     "say": "Satu mobil *ngerem dikit*.",
+     "start": 7.08,
+     "end": 8.3
+    },
+    {
+     "show": "Yang di belakang ngerem *lebih dalam*.",
+     "say": "Yang di belakang ngerem *lebih dalam*.",
+     "start": 8.3,
+     "end": 10.22
+    },
+    {
+     "show": "Belakangnya lagi, sampai *berhenti*.",
+     "say": "Belakangnya lagi, sampai *berhenti*.",
+     "start": 10.22,
+     "end": 11.84
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "wave",
+   "start": 12.04,
+   "end": 15.9,
+   "chunks": [
+    {
+     "show": "Mobilnya maju,",
+     "say": "Mobilnya maju,",
+     "start": 12.04,
+     "end": 12.98
+    },
+    {
+     "show": "tapi macetnya *jalan mundur*.",
+     "say": "tapi macetnya *jalan mundur*.",
+     "start": 12.98,
+     "end": 14.8
+    },
+    {
+     "show": "Kayak gelombang.",
+     "say": "Kayak gelombang.",
+     "start": 14.8,
+     "end": 15.9
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "ring",
+   "start": 16.1,
+   "end": 20.42,
+   "chunks": [
+    {
+     "show": "Peneliti pernah mengetesnya",
+     "say": "Peneliti pernah mengetesnya",
+     "start": 16.1,
+     "end": 18.08
+    },
+    {
+     "show": "di jalan melingkar, tanpa hambatan.",
+     "say": "di jalan melingkar, tanpa hambatan.",
+     "start": 18.08,
+     "end": 18.94
+    },
+    {
+     "show": "Macetnya *muncul sendiri*.",
+     "say": "Macetnya *muncul sendiri*.",
+     "start": 18.94,
+     "end": 20.42
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "fix",
+   "start": 20.62,
+   "end": 25.02,
+   "chunks": [
+    {
+     "show": "Tapi di percobaan lain,",
+     "say": "Tapi di percobaan lain,",
+     "start": 20.62,
+     "end": 21.77
+    },
+    {
+     "show": "*satu mobil* yang lajunya stabil",
+     "say": "*satu mobil* yang lajunya stabil",
+     "start": 21.77,
+     "end": 23.72
+    },
+    {
+     "show": "bisa meredam gelombang itu.",
+     "say": "bisa meredam gelombang itu.",
+     "start": 23.72,
+     "end": 25.02
+    }
+   ],
+   "boundary_source": [
+    "pause",
+    "pause"
+   ]
+  },
+  {
+   "id": "payoff",
+   "start": 25.27,
+   "end": 29.116,
+   "chunks": [
+    {
+     "show": "Jadi, jangan nempel. Jaga jarak.",
+     "say": "Jadi, jangan nempel. Jaga jarak.",
+     "start": 25.27,
+     "end": 27.46
+    },
+    {
+     "show": "Macetnya bisa *berhenti di kamu*.",
+     "say": "Macetnya bisa *berhenti di kamu*.",
+     "start": 27.46,
+     "end": 29.116
+    }
+   ],
+   "boundary_source": [
+    "pause"
+   ]
+  }
+ ]
+}

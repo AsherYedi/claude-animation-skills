@@ -147,11 +147,12 @@ def gemini_engine(spec):
         audio, sr = gemini_request(model, voice, prompt(style, "\n\n".join(paras)))
         if os.environ.get("UL_RAW_OUT"):
             import soundfile as sf; sf.write(os.environ["UL_RAW_OUT"], audio, sr)
-    audio = trim(audio, sr)
+    audio, hear = trim(audio, sr), recogniser()
+    audio = cap_pauses(drop_preamble(audio, sr, paras, hear), sr, float(t.get("max_pause", 0.4)))
     tempo = float(t.get("tempo", 1.0))
     if abs(tempo - 1.0) > 1e-3:
         audio = atempo(audio, sr, tempo)
-    return split_take(audio, sr, paras) + ({"engine": "gemini", "model": model, "voice": voice,
+    return split_take(audio, sr, paras, hear) + ({"engine": "gemini", "model": model, "voice": voice,
                                             "mode": "single-take", "tempo": tempo},)
 
 
@@ -179,24 +180,61 @@ def letters(s):
     return sum(ch.isalnum() for ch in s)
 
 
-def split_take(audio, sr, paras):
-    """Cut a single take into the script's segments. The model adds dramatic pauses inside
-    sentences ("Tapi... ayo"), so timing alone misplaces cuts. Instead every stretch between
-    pauses is transcribed (Whisper) and a cut is placed at the pause where the spoken text
-    so far best matches the script text so far."""
+def recogniser():
+    """Whisper as a function (samples at 16 kHz -> text). The token cap stops it cutting fast speech short."""
     import sherpa_onnx
     M = os.path.join(MODELS, "sherpa-onnx-whisper-small")
     rec = sherpa_onnx.OfflineRecognizer.from_whisper(
         encoder=f"{M}/small-encoder.int8.onnx", decoder=f"{M}/small-decoder.int8.onnx",
         tokens=f"{M}/small-tokens.txt", language="id", task="transcribe", num_threads=4)
+    def hear(x16):
+        st = rec.create_stream()
+        try: st.set_option("max_tokens_per_second", "20")
+        except Exception: pass
+        st.accept_waveform(16000, x16); rec.decode_stream(st); return st.result.text
+    return hear
+
+
+def drop_preamble(audio, sr, paras, hear):
+    """Gemini often reads the director's notes aloud (20-30 s) before the script. Find the pause after
+    which the speech matches the start of the script and cut everything before it. Refuses the take if
+    the script's opening is nowhere (the model sometimes skips the hook)."""
+    import difflib
+    want = "".join(ch for ch in " ".join(paras).lower() if ch.isalnum())[:45]
+    dur = len(audio) / sr
+    x16 = np.interp(np.arange(0, len(audio), sr / 16000), np.arange(len(audio)), audio).astype(np.float32)
+    best = (0.0, 0.0)
+    for s0 in [0.0] + [b - 0.08 for a, b in gaps(audio, sr, min_len=0.12) if b < dur * 0.7]:
+        got = "".join(ch for ch in hear(x16[int(s0 * 16000):int((s0 + 6) * 16000)]).lower() if ch.isalnum())[:45]
+        r = difflib.SequenceMatcher(None, want, got).ratio()
+        if r > best[0] + 0.02: best = (r, s0)
+        if r > 0.9: break
+    print(f"  script starts at {best[1]:.2f} s (match {best[0]:.2f})")
+    if best[0] < 0.6:
+        raise SystemExit("the take does not contain the script's opening line (hook skipped?): request a new take")
+    return trim(audio[int(best[1] * sr):], sr)
+
+
+def cap_pauses(audio, sr, cap):
+    """Shorten every silence longer than `cap` seconds: dead air is where viewers leave."""
+    out, pos = [], 0
+    for a, b in gaps(audio, sr, min_len=cap):
+        out.append(audio[pos:int((a + cap / 2) * sr)]); pos = int((b - cap / 2) * sr)
+    return np.concatenate(out + [audio[pos:]])
+
+
+def split_take(audio, sr, paras, hear):
+    """Cut a single take into the script's segments. The model adds dramatic pauses inside
+    sentences ("Tapi... ayo"), so timing alone misplaces cuts. Instead every stretch between
+    pauses is transcribed (Whisper) and a cut is placed at the pause where the spoken text
+    so far best matches the script text so far."""
     dur = len(audio) / sr
     g = [(a, b) for a, b in gaps(audio, sr, min_len=0.1) if a > 0.25 and b < dur - 0.2]
     x16 = np.interp(np.arange(0, len(audio), sr / 16000), np.arange(len(audio)), audio).astype(np.float32)
     bounds = [0.0] + [(a + b) / 2 for a, b in g] + [dur]
     counts, texts = [], []
     for s0, s1 in zip(bounds[:-1], bounds[1:]):
-        st = rec.create_stream(); st.accept_waveform(16000, x16[int(s0 * 16000):int(s1 * 16000)])
-        rec.decode_stream(st); counts.append(letters(st.result.text)); texts.append(st.result.text)
+        texts.append(hear(x16[int(s0 * 16000):int(s1 * 16000)])); counts.append(letters(texts[-1]))
     cum = np.cumsum(counts)[:-1] * (sum(letters(p) for p in paras) / max(1, sum(counts)))
     target = np.cumsum([letters(p) for p in paras])[:-1]
     picks, k0 = [], 0

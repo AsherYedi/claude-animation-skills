@@ -1,0 +1,72 @@
+{
+ "question": "Kenapa jalan macet padahal di depan nggak ada apa-apa?",
+ "claims": [
+  {
+   "claim": "Di jalan padat, satu pengereman kecil membesar ke belakang sampai mobil berhenti",
+   "sources": [
+    {
+     "title": "'Phantom' Traffic Jams Are Real, And Scientists Know How to Stop Them (Live Science)",
+     "url": "https://www.livescience.com/61862-why-phantom-traffic-jams-happen.html",
+     "type": "science news"
+    },
+    {
+     "title": "Algorithm could mitigate freeway backups (MIT News, 2013)",
+     "url": "https://news.mit.edu/2013/algorithm-could-mitigate-freeway-backups-1028",
+     "type": "university"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "claim": "Kemacetan bisa muncul sendiri di jalan melingkar tanpa hambatan, dan merambat mundur seperti gelombang",
+   "sources": [
+    {
+     "title": "Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam (Sugiyama et al., New Journal of Physics 10, 033001, 2008)",
+     "url": "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+     "type": "peer-reviewed"
+    },
+    {
+     "title": "ScienceDaily coverage of the 2008 circular-track experiment",
+     "url": "https://sciencedaily.com/releases/2008/03/080304075707.htm",
+     "type": "science news"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "claim": "Di percobaan lain, mengendalikan laju satu mobil dari 20-an bisa meredam gelombang stop-and-go",
+   "sources": [
+    {
+     "title": "Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments (Stern et al., Transportation Research Part C 89, 2018)",
+     "url": "https://arxiv.org/abs/1705.01693v1",
+     "type": "peer-reviewed (preprint)"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "claim": "Menjaga jarak bisa membantu meredam gelombang",
+   "sources": [
+    {
+     "title": "Algorithm could mitigate freeway backups (MIT News, 2013)",
+     "url": "https://news.mit.edu/2013/algorithm-could-mitigate-freeway-backups-1028",
+     "type": "university"
+    },
+    {
+     "title": "Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments (Stern et al., Transportation Research Part C 89, 2018)",
+     "url": "https://arxiv.org/abs/1705.01693v1",
+     "type": "peer-reviewed (preprint)"
+    }
+   ],
+   "confidence": "medium: kedua sumber menguji kendali otomatis, bukan imbauan ke pengemudi biasa, jadi narasi memakai 'bisa'"
+  }
+ ],
+ "misconceptions": [
+  "Macet pasti karena kecelakaan, lampu merah, atau penyempitan"
+ ],
+ "nuances_kept": [
+  "'bisa', bukan 'pasti'",
+  "animasi memakai simulasi car-following (optimal velocity model), bukan rekaman percobaan"
+ ],
+ "research_method": "Search excerpts, 2026-12-26; full papers were not read."
+}

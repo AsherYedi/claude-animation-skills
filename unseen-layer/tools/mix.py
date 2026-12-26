@@ -4,7 +4,7 @@ usage: python3 tools/mix.py <episode_dir> <prod_dir> <video_silent.mp4> <final.m
 
 Everything audible here except the voice is synthesised from scratch with numpy (no samples,
 no third-party music), so there is nothing to license. The music is a slow, dark pad in the
-brand's calm/curious mood; it is ducked under the narration and the result is normalised to
+brand's calm/curious mood; it is ducked under the narration and the result is brought to
 -14 LUFS (a common target for short-form mobile video) with a -1.5 dBTP ceiling.
 """
 import json, os, re, subprocess, sys
@@ -14,7 +14,7 @@ SR = 48000
 rng = np.random.default_rng(7)  # fixed seed: the same episode always gets the same bed
 
 def env(n, a, r):
-    e = np.ones(n); a = int(a * SR); r = int(r * SR)
+    e = np.ones(n); a = min(n, int(a * SR)); r = min(n, int(r * SR))
     if a: e[:a] = np.linspace(0, 1, a)
     if r: e[-r:] *= np.linspace(1, 0, r)
     return e
@@ -83,11 +83,24 @@ def resolve(expr, timing):
     base = (s["chunks"][int(ci)] if kind == "chunk" else s)[edge]
     return base + float(off or 0)
 
+def loudness(path):
+    r = subprocess.run(["ffmpeg", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+([-\d.]+) LUFS", r)[-1])
+
+def compress(x):
+    """Even out the narrator (3:1 above -20 dB) so quiet words survive a phone speaker."""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-af", "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1", "-f", "f32le", "-"],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    y = np.frombuffer(p.stdout, np.float32).astype(np.float64)
+    return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+
 def main(ep, prod, silent, final):
     timing = json.load(open(os.path.join(prod, "timing.json")))
     dur = timing["duration"]; n = int(dur * SR)
     voice, vsr = sf.read(os.path.join(prod, "narration.wav"), dtype="float64")
     voice = np.interp(np.arange(n) / SR, np.arange(len(voice)) / vsr, voice)[:n]
+    voice = compress(voice)
     bed = music(dur)
     # ducking: a smoothed voice envelope pulls the bed down ~9 dB while someone speaks
     venv = np.convolve(np.abs(voice), np.ones(int(.25 * SR)) / int(.25 * SR), mode="same")
@@ -101,8 +114,11 @@ def main(ep, prod, silent, final):
     vpk = np.max(np.abs(voice)) + 1e-9
     mix = voice / vpk * 0.8 + bed * duck * 0.075 + fx * 0.18
     wav = os.path.join(prod, "mix_pre.wav"); sf.write(wav, mix.astype(np.float32), SR, subtype="FLOAT")
+    # one static gain to -14 LUFS, then a limiter: loudnorm alone stalls at -16..-17 when peaks are high
+    gain = -14 - loudness(wav)
+    lim = f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=2:release=60:level=disabled,aresample=48000"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav,
-                    "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
+                    "-filter_complex", f"[1:a]{lim}[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-movflags", "+faststart", "-shortest", final], check=True)
     os.remove(wav)

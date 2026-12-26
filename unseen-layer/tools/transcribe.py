@@ -26,6 +26,8 @@ def main():
     out = []
     for sid, a, b in segs:
         st = rec.create_stream()
+        try: st.set_option("max_tokens_per_second", "20")  # fast speech was cut short without it
+        except Exception: pass
         st.accept_waveform(sr, x[int(max(0, a - 0.1) * sr):int((b + 0.1) * sr)])
         rec.decode_stream(st)
         out.append({"id": sid, "text": st.result.text.strip()})

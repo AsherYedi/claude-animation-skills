@@ -52,3 +52,20 @@ html, body { margin: 0; background: var(--ink); overflow: hidden; }
 #fade { inset: 0; background: var(--ink); opacity: 0; }
 #fade { z-index: 5; } #signature { z-index: 6; }
 .lbl:not(.tag) { text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 18px rgba(16,16,16,.9); }
+
+/* 'day' theme: ivory background, larger hook text, subtitles on a charcoal plate (readable on anything) */
+.day, .day #stage { background: var(--ivory); }
+.day #vignette { display: none; }
+.day #title-chip { left: 60px; right: 60px; top: 210px; font-size: 104px; line-height: 1.02; color: var(--ink); text-align: left; }
+/* wrap the title in <span> so every line sits on its own ivory plate */
+.day #title-chip span { background: var(--ivory); padding: .02em .18em .08em; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.22; }
+.day #title-chip em { color: #fff; background: var(--orange); padding: 0 .16em .04em; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.day #layer-meter { color: var(--ink); background: var(--ivory); padding: 16px 22px 18px; border-radius: 12px; left: 50px; }
+.day #layer-meter .lm-num { color: var(--ink); }
+.day #layer-meter .lm-bar { background: rgba(16,16,16,.18); }
+.day #subs { left: 60px; right: 150px; }
+.day #subs span.line { font-size: 58px; background: rgba(16,16,16,.94); padding: 20px 34px 24px; border-radius: 16px; text-shadow: none; }
+.day #subs b { color: #FF9A45; }
+.day .lbl { font-size: 48px; color: var(--ink); text-shadow: none; }
+.day .lbl.tag { font: 700 40px/1 'Inter', sans-serif; letter-spacing: 0; color: var(--ivory); background: var(--ink); border: 0; padding: 16px 22px; border-radius: 12px; }
+.day .lbl.tag.hot { color: #fff; background: var(--orange); }
